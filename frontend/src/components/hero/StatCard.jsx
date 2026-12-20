@@ -1,33 +1,20 @@
 import { motion } from 'framer-motion';
 
-const StatCard = ({ icon: Icon, label, value, color, index }) => {
+const StatCard = ({ icon: Icon, label, value }) => {
   return (
     <motion.div
-      className="bg-gray-800/50 border border-gray-700 rounded-lg p-6 backdrop-blur-sm cursor-pointer relative overflow-hidden group"
-      whileHover={{ 
-        scale: 1.05, 
-        y: -10,
-        borderColor: color,
-        boxShadow: `0 10px 30px ${color}40`
-      }}
-      transition={{ type: "spring", stiffness: 300 }}
+      className="bg-white border border-[#1b1c20]/10 rounded-2xl px-6 py-5 text-left shadow-[0_2px_10px_rgba(27,28,32,0.03)] hover:border-[#4d55ea]/35 hover:shadow-[0_14px_32px_-12px_rgba(27,28,32,0.12)] transition-all duration-300"
+      whileHover={{ y: -4 }}
     >
-      {/* Hover Gradient Background */}
-      <motion.div
-        className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-300"
-        style={{ background: `linear-gradient(135deg, ${color}, transparent)` }}
-      />
-      
-      <motion.div
-        whileHover={{ rotate: [0, -10, 10, -10, 0] }}
-        transition={{ duration: 0.5 }}
-      >
-        <Icon className="w-8 h-8 mx-auto mb-3" style={{ color }} />
-      </motion.div>
-      <p className="text-sm text-gray-400 uppercase tracking-wider mb-1">
-        {label}
-      </p>
-      <p className="text-xl font-bold text-white">
+      <div className="flex items-center gap-3 mb-2">
+        <div className="w-9 h-9 rounded-xl bg-[#4d55ea]/10 flex items-center justify-center">
+          <Icon className="w-4 h-4 text-[#4d55ea]" />
+        </div>
+        <p className="text-xs font-medium text-[#5f636b] uppercase tracking-wider">
+          {label}
+        </p>
+      </div>
+      <p className="text-xl font-semibold text-[#1b1c20] tabular-nums tracking-tight">
         {value}
       </p>
     </motion.div>

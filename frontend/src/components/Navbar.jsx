@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useState, useEffect, useCallback } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Mail } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import ContactModal from './ContactModal';
 import { personalInfo as mockPersonalInfo } from '../mock';
 
@@ -15,55 +15,47 @@ const Navbar = () => {
   const navItems = [
     { name: 'About', id: 'about' },
     { name: 'Projects', id: 'projects' },
-    { name: 'Technologies', id: 'technologies' },
+    { name: 'Skills', id: 'technologies' },
     { name: 'Roadmap', id: 'roadmap' },
     { name: 'Certificates', id: 'certificates' }
   ];
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 40);
     };
-    
+
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const scrollToSection = useCallback((id) => {
-    if (location.pathname !== '/') {
-      navigate('/');
-      setTimeout(() => {
-        const element = document.getElementById(id);
-        if (element) {
-          const offset = 80;
-          const elementPosition = element.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - offset;
-          
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: 'smooth'
-          });
-        }
-      }, 100);
-    } else {
+    const doScroll = () => {
       const element = document.getElementById(id);
       if (element) {
-        const offset = 80;
+        const offset = 76;
         const elementPosition = element.getBoundingClientRect().top;
         const offsetPosition = elementPosition + window.pageYOffset - offset;
-        
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
+        window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
       }
+    };
+
+    if (location.pathname !== '/') {
+      navigate('/');
+      setTimeout(doScroll, 120);
+    } else {
+      doScroll();
     }
     setIsMobileMenuOpen(false);
   }, [location.pathname, navigate]);
 
   const handleHomeClick = useCallback(() => {
-    navigate('/');
-  }, [navigate]);
+    if (location.pathname !== '/') {
+      navigate('/');
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [location.pathname, navigate]);
 
   const toggleMobileMenu = useCallback(() => {
     setIsMobileMenuOpen(prev => !prev);
@@ -73,55 +65,59 @@ const Navbar = () => {
     <>
       <motion.nav
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled ? 'bg-gray-900/95 backdrop-blur-lg border-b border-gray-800' : 'bg-transparent'
+          isScrolled
+            ? 'bg-white/90 backdrop-blur-md border-b border-[#1b1c20]/10 shadow-[0_1px_12px_rgba(27,28,32,0.04)]'
+            : 'bg-transparent'
         }`}
-        initial={{ y: -100 }}
+        initial={{ y: -80 }}
         animate={{ y: 0 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.45 }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="flex items-center justify-between h-16 md:h-20">
             <motion.button
               onClick={handleHomeClick}
-              className="text-xl font-bold text-white hover:text-sky-400 transition-colors"
-              whileHover={{ scale: 1.05 }}
+              className="text-base md:text-lg font-medium tracking-tight text-[#1b1c20] hover:text-[#4d55ea] transition-colors flex items-center gap-1.5"
+              whileHover={{ x: 2 }}
             >
-              Nitesh Singh
+              <span className="text-[#5f636b] font-normal">©</span>
+              <span>Nitesh Singh</span>
             </motion.button>
 
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden md:flex items-center gap-7">
               {navItems.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className="text-gray-300 hover:text-sky-400 transition-colors duration-300 font-medium"
+                  className="group relative text-sm font-medium text-[#1b1c20]/80 hover:text-[#1b1c20] transition-colors py-1"
                 >
                   {item.name}
+                  <span className="absolute left-1/2 -bottom-1 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#4d55ea] scale-0 group-hover:scale-100 transition-transform duration-200" />
                 </button>
               ))}
               <motion.button
                 onClick={() => setIsContactOpen(true)}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-400 hover:bg-sky-500/20 hover:text-sky-300 transition-all duration-300 font-medium text-sm"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                className="px-5 py-2.5 rounded-full bg-[#1b1c20] text-white hover:bg-[#4d55ea] transition-colors duration-250 text-sm font-medium"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
               >
-                <Mail className="w-4 h-4" />
                 Contact
               </motion.button>
             </div>
 
-            <div className="flex items-center gap-3 md:hidden">
+            <div className="flex items-center gap-2 md:hidden">
               <button
                 onClick={() => setIsContactOpen(true)}
-                className="text-sky-400 hover:text-sky-300 p-2"
+                className="px-3.5 py-1.5 rounded-full bg-[#1b1c20] text-white text-xs font-medium"
               >
-                <Mail size={22} />
+                Contact
               </button>
               <button
-                className="text-gray-300 hover:text-sky-400 p-2"
+                className="text-[#1b1c20] p-2 rounded-full hover:bg-[#1b1c20]/5"
                 onClick={toggleMobileMenu}
+                aria-label="Toggle menu"
               >
-                {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
               </button>
             </div>
           </div>
@@ -130,29 +126,30 @@ const Navbar = () => {
 
       {isMobileMenuOpen && (
         <motion.div
-          className="fixed inset-0 z-30 md:hidden"
+          className="fixed inset-0 z-30 md:hidden bg-[#17181c] text-white"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <div className="absolute inset-0 bg-gray-950/98 backdrop-blur-lg">
-            <div className="flex flex-col items-center justify-center h-full space-y-6">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className="text-2xl text-gray-300 hover:text-sky-400 transition-colors duration-300"
-                >
-                  {item.name}
-                </button>
-              ))}
+          <div className="flex flex-col items-start justify-center h-full px-10 space-y-6">
+            <span className="text-xs uppercase tracking-widest text-[#92959c] pb-2 border-b border-white/15 w-full">
+              Navigation
+            </span>
+            {navItems.map((item) => (
               <button
-                onClick={() => { setIsMobileMenuOpen(false); setIsContactOpen(true); }}
-                className="text-2xl text-sky-400 hover:text-sky-300 transition-colors duration-300"
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className="text-3xl font-medium tracking-tight text-white hover:text-[#7c83f5] transition-colors"
               >
-                Contact
+                {item.name}
               </button>
-            </div>
+            ))}
+            <button
+              onClick={() => { setIsMobileMenuOpen(false); setIsContactOpen(true); }}
+              className="mt-4 px-7 py-3 rounded-full bg-[#4d55ea] text-white text-base font-medium"
+            >
+              Get in touch
+            </button>
           </div>
         </motion.div>
       )}

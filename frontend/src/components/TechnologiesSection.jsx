@@ -15,13 +15,13 @@ const TechnologiesSection = ({ technologies }) => {
   };
 
   const categoryColors = {
-    'Languages': { bg: 'bg-blue-500/10', border: 'border-blue-500/30', text: 'text-blue-400' },
-    'Web': { bg: 'bg-green-500/10', border: 'border-green-500/30', text: 'text-green-400' },
-    'Backend/APIs': { bg: 'bg-purple-500/10', border: 'border-purple-500/30', text: 'text-purple-400' },
-    'Auth': { bg: 'bg-orange-500/10', border: 'border-orange-500/30', text: 'text-orange-400' },
-    'Testing': { bg: 'bg-pink-500/10', border: 'border-pink-500/30', text: 'text-pink-400' },
-    'AI/LLM': { bg: 'bg-cyan-500/10', border: 'border-cyan-500/30', text: 'text-cyan-400' },
-    'Cloud & DB': { bg: 'bg-emerald-500/10', border: 'border-emerald-500/30', text: 'text-emerald-400' }
+    'Languages': { bg: '#eef0ff', text: '#4d55ea' },
+    'Web': { bg: '#ecfdf5', text: '#059669' },
+    'Backend/APIs': { bg: '#f5f3ff', text: '#7c3aed' },
+    'Auth': { bg: '#fff7ed', text: '#d97706' },
+    'Testing': { bg: '#fff1f2', text: '#e11d48' },
+    'AI/LLM': { bg: '#ecfeff', text: '#0891b2' },
+    'Cloud & DB': { bg: '#f0f9ff', text: '#0284c7' }
   };
 
   const statsData = [
@@ -32,49 +32,59 @@ const TechnologiesSection = ({ technologies }) => {
   ];
 
   return (
-    <section id="technologies" className="py-20 px-4 bg-gray-900">
+    <section id="technologies" className="py-24 px-5 sm:px-8 bg-white border-t border-[#1b1c20]/10">
       <div className="max-w-7xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          className="mb-14"
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-4xl font-bold text-center mb-3 text-white">
-            Technologies & Skills
+          <span className="section-label mb-4">03 — Technologies & Skills</span>
+          <h2 className="text-4xl md:text-5xl font-medium tracking-[-0.03em] text-[#1b1c20] mb-3">
+            Technical Stack
           </h2>
-          <p className="text-center text-gray-400 mb-12 max-w-2xl mx-auto">
-            Technical expertise and proficiencies across various domains
+          <p className="text-[#5f636b] text-base max-w-2xl">
+            Core languages, testing tools, AI workflows, and cloud platforms grouped by domain.
           </p>
         </motion.div>
 
+        {/* One square box per category with all its skills grouped together */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {categories.map((category, index) => {
             const categoryTechs = technologies.filter(tech => tech.category === category);
             const Icon = categoryIcons[category] || Code;
-            const colors = categoryColors[category] || categoryColors['Languages'];
+            const palette = categoryColors[category] || categoryColors['Languages'];
 
             return (
               <motion.div
                 key={category}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.06 }}
-                whileHover={{ scale: 1.03, y: -4 }}
-                className={`sm:aspect-square p-6 rounded-xl bg-gray-800 border ${colors.border} hover:bg-gray-800/80 flex flex-col items-center justify-center gap-4 text-center transition-all duration-200 hover:shadow-lg`}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
+                whileHover={{ y: -4 }}
+                className="editorial-card sm:aspect-square p-6 flex flex-col items-center justify-center gap-4 text-center"
               >
-                <div className={`p-3 rounded-lg ${colors.bg} border ${colors.border}`}>
-                  <Icon className={`w-7 h-7 ${colors.text}`} />
+                <div
+                  className="w-14 h-14 rounded-2xl flex items-center justify-center"
+                  style={{ backgroundColor: palette.bg }}
+                >
+                  <Icon className="w-6 h-6" style={{ color: palette.text }} />
                 </div>
-                <h3 className="text-xl font-semibold text-white">
+                <h3 className="text-lg font-semibold text-[#1b1c20] tracking-tight">
                   {category}
                 </h3>
                 <div className="flex flex-wrap justify-center gap-2">
                   {categoryTechs.map((tech) => (
                     <span
                       key={tech.name}
-                      className={`px-3 py-1.5 rounded-md ${colors.bg} border ${colors.border} ${colors.text} font-medium text-xs leading-snug`}
+                      className="px-3 py-1 rounded-full text-xs font-medium"
+                      style={{
+                        backgroundColor: palette.bg,
+                        color: palette.text
+                      }}
                     >
                       {tech.name}
                     </span>
@@ -86,21 +96,18 @@ const TechnologiesSection = ({ technologies }) => {
         </div>
 
         <motion.div
-          className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4"
-          initial={{ opacity: 0, y: 20 }}
+          className="mt-14 pt-12 border-t border-[#1b1c20]/10 grid grid-cols-2 md:grid-cols-4 gap-6"
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
+          transition={{ delay: 0.15 }}
         >
           {statsData.map((stat) => (
-            <div
-              key={stat.label}
-              className="bg-gray-800 border border-gray-700 rounded-lg p-4 text-center hover:border-sky-400/50 transition-all duration-300"
-            >
-              <div className="text-3xl font-bold text-sky-400 mb-1">
+            <div key={stat.label} className="text-center md:text-left">
+              <div className="text-4xl md:text-5xl font-medium text-[#1b1c20] tabular-nums tracking-tight mb-1">
                 {stat.count}
               </div>
-              <div className="text-sm text-gray-400 uppercase tracking-wider">
+              <div className="text-xs font-medium text-[#5f636b] uppercase tracking-widest">
                 {stat.label}
               </div>
             </div>

@@ -3,36 +3,27 @@ import { motion } from 'framer-motion';
 const ProfileImage = ({ profileImage, name }) => {
   return (
     <motion.div
-      initial={{ scale: 0, opacity: 0 }}
+      initial={{ scale: 0.9, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className="mb-8 relative group"
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className="mb-8 flex justify-center"
     >
       <motion.div
-        whileHover={{ scale: 1.1, rotate: 5 }}
-        transition={{ type: "spring", stiffness: 300 }}
-        className="relative inline-block"
+        whileHover={{ scale: 1.04 }}
+        transition={{ type: 'spring', stiffness: 280, damping: 20 }}
+        className="relative"
       >
-        {/* Rotating Ring */}
-        <motion.div
-          className="absolute inset-0 rounded-full"
-          style={{
-            background: 'conic-gradient(from 0deg, #38bdf8, #7dd3fc, #38bdf8)',
-            padding: '4px',
-          }}
-          animate={{ rotate: 360 }}
-          transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-        >
-          <div className="w-full h-full rounded-full bg-gray-950" />
-        </motion.div>
-
-          <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-transparent relative z-10 shadow-2xl shadow-sky-400/20">
+        <div className="w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden ring-4 ring-white shadow-[0_20px_50px_-15px_rgba(27,28,32,0.22)] bg-[#e6e9ed]">
           <img
             src={profileImage}
             alt={name}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+            className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
           />
         </div>
+        <span
+          className="absolute bottom-2 right-2 w-5 h-5 rounded-full bg-emerald-500 ring-4 ring-white"
+          title="Available for opportunities"
+        />
       </motion.div>
     </motion.div>
   );

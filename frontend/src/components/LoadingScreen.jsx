@@ -1,18 +1,17 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import { Loader2 } from 'lucide-react';
 
 const LoadingScreen = ({ onComplete }) => {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const duration = 2000; // 2 seconds
-    const interval = 20; // Update every 20ms
+    const duration = 900;
+    const interval = 20;
     const steps = duration / interval;
     const increment = 100 / steps;
-    
+
     let currentProgress = 0;
-    
+
     const timer = setInterval(() => {
       currentProgress += increment;
       if (currentProgress >= 100) {
@@ -20,7 +19,7 @@ const LoadingScreen = ({ onComplete }) => {
         clearInterval(timer);
         setTimeout(() => {
           onComplete();
-        }, 300);
+        }, 180);
       } else {
         setProgress(currentProgress);
       }
@@ -31,44 +30,34 @@ const LoadingScreen = ({ onComplete }) => {
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-gray-950"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#f4f5f7]"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
+      exit={{ y: '-100%', opacity: 0.9 }}
+      transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
     >
-      <div className="text-center">
-        {/* Spinner */}
+      <div className="text-center px-6">
         <motion.div
-          className="relative inline-block mb-8"
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 0.5, type: 'spring' }}
+          className="flex items-center justify-center gap-3 mb-6"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
         >
-          <Loader2 className="w-16 h-16 text-sky-400 animate-spin" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#4d55ea]" />
+          <span className="text-3xl md:text-4xl font-medium tracking-tight text-[#1b1c20]">
+            Nitesh Singh
+          </span>
         </motion.div>
 
-        {/* Text */}
-        <motion.h1
-          className="text-3xl font-bold text-white mb-2"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-        >
-          Loading Portfolio
-        </motion.h1>
-
-        {/* Progress Bar */}
-        <div className="w-64 h-2 bg-gray-800 rounded-full overflow-hidden mx-auto mt-6">
+        <div className="w-56 h-[2px] bg-[#1b1c20]/10 rounded-full overflow-hidden mx-auto">
           <motion.div
-            className="h-full bg-gradient-to-r from-sky-500 to-sky-300"
+            className="h-full bg-[#4d55ea]"
             initial={{ width: 0 }}
             animate={{ width: `${progress}%` }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.15 }}
           />
         </div>
 
-        {/* Percentage */}
-        <p className="text-gray-500 text-sm mt-3">
+        <p className="text-[#5f636b] text-xs font-medium mt-3 tabular-nums tracking-wider">
           {Math.round(progress)}%
         </p>
       </div>
