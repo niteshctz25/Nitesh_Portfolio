@@ -70,7 +70,7 @@ const RoadmapSection = ({ roadmapEvents }) => {
                       }}
                       className="p-5 rounded-2xl border shadow-[0_3px_12px_-6px_rgba(15,23,42,0.08)] hover:shadow-[0_14px_28px_-12px_rgba(15,23,42,0.14)] transition-all duration-250"
                     >
-                      <div className="flex items-center justify-between gap-3 mb-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <div className="flex items-center gap-2.5 min-w-0">
                           {Icon && (
                             <div
@@ -80,7 +80,7 @@ const RoadmapSection = ({ roadmapEvents }) => {
                               <Icon className="w-4 h-4" style={{ color: theme.text }} />
                             </div>
                           )}
-                          <h3 className="text-base font-bold text-[#0f172a] tracking-tight truncate">
+                          <h3 className="text-[15px] sm:text-base font-bold text-[#0f172a] tracking-tight">
                             {event.title}
                           </h3>
                         </div>
@@ -91,7 +91,7 @@ const RoadmapSection = ({ roadmapEvents }) => {
                           {event.year}
                         </span>
                       </div>
-                      <p className="text-[#475569] text-[13px] leading-relaxed pl-10">
+                      <p className="text-[#475569] text-[13px] leading-relaxed sm:pl-10">
                         {event.description}
                       </p>
                     </motion.div>

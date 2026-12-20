@@ -9,8 +9,8 @@ const ProfileImage = ({ profileImage, name }) => {
       className="relative flex items-center justify-center"
     >
       {/* Subtle cobalt halo ring */}
-      <div className="relative p-2.5 rounded-full bg-gradient-to-br from-[#2563eb]/25 via-[#0284c7]/15 to-transparent">
-        <div className="w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full overflow-hidden ring-[6px] ring-white shadow-[0_24px_60px_-15px_rgba(15,23,42,0.22)] bg-[#e2e8f0]">
+      <div className="relative p-1.5 sm:p-2.5 rounded-full bg-gradient-to-br from-[#2563eb]/25 via-[#0284c7]/15 to-transparent">
+        <div className="w-40 h-40 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-full overflow-hidden ring-4 sm:ring-[6px] ring-white shadow-[0_20px_50px_-15px_rgba(15,23,42,0.22)] bg-[#e2e8f0]">
           <img
             src={profileImage}
             alt={name}

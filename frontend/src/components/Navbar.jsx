@@ -135,27 +135,37 @@ const Navbar = () => {
 
       {isMobileMenuOpen && (
         <motion.div
-          className="fixed inset-0 z-30 md:hidden bg-[#0f172a] text-white"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-50 md:hidden bg-[#0f172a] text-white flex flex-col"
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.2 }}
         >
-          <div className="flex flex-col items-start justify-center h-full px-10 space-y-6">
-            <span className="font-mono-tech text-xs uppercase tracking-widest text-[#94a3b8] pb-2 border-b border-white/15 w-full">
-              Navigation
+          <div className="flex items-center justify-between h-16 px-5 border-b border-white/10">
+            <span className="font-mono-tech text-xs uppercase tracking-widest text-[#94a3b8]">
+              Menu
             </span>
+            <button
+              onClick={toggleMobileMenu}
+              aria-label="Close menu"
+              className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
+            >
+              <X size={20} />
+            </button>
+          </div>
+          <div className="flex flex-col items-start justify-center flex-1 px-8 space-y-5">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="text-3xl font-semibold tracking-tight text-white hover:text-[#60a5fa] transition-colors"
+                className="text-3xl font-semibold tracking-tight text-white hover:text-[#60a5fa] transition-colors py-1"
               >
                 {item.name}
               </button>
             ))}
             <button
               onClick={() => { setIsMobileMenuOpen(false); setIsContactOpen(true); }}
-              className="mt-4 px-7 py-3 rounded-full bg-[#2563eb] text-white text-base font-medium"
+              className="mt-4 w-full py-3.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-base font-semibold transition-colors"
             >
               Get in touch
             </button>

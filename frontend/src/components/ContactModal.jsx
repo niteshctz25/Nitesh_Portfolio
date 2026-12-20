@@ -100,7 +100,7 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
 
           {/* Modal */}
           <motion.div
-            className="relative w-full max-w-4xl bg-white border border-[#e2e8f0] rounded-3xl overflow-hidden shadow-2xl"
+            className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-white border border-[#e2e8f0] rounded-2xl sm:rounded-3xl shadow-2xl"
             initial={{ scale: 0.94, opacity: 0, y: 24 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.94, opacity: 0, y: 24 }}
@@ -110,37 +110,37 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
             <button
               onClick={handleClose}
               aria-label="Close contact dialog"
-              className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#f8fafc] hover:bg-[#0f172a] text-[#0f172a] hover:text-white flex items-center justify-center transition-colors"
+              className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#f8fafc] hover:bg-[#0f172a] text-[#0f172a] hover:text-white flex items-center justify-center transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
 
             <div className="grid md:grid-cols-2">
-              {/* Left: Contact Info */}
-              <div className="p-8 md:p-10 bg-[#f8fafc]">
-                <p className="text-[#2563eb] text-xs font-semibold tracking-widest uppercase mb-3">
+              {/* Left (bottom on mobile): Contact Info */}
+              <div className="order-2 md:order-1 p-6 sm:p-8 md:p-10 bg-[#f8fafc]">
+                <p className="text-[#2563eb] text-xs font-semibold tracking-widest uppercase mb-2.5 sm:mb-3">
                   Get in Touch
                 </p>
-                <h2 className="text-3xl font-medium tracking-tight text-[#0f172a] mb-3">
+                <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#0f172a] mb-2.5 sm:mb-3">
                   Let&apos;s Connect &amp; Collaborate
                 </h2>
-                <p className="text-[#475569] text-sm leading-relaxed mb-8">
+                <p className="text-[#475569] text-sm leading-relaxed mb-6 sm:mb-8">
                   Whether you want to discuss testing, automation, AI-driven QA, or potential collaborations, I&apos;d love to hear from you.
                 </p>
 
-                <div className="w-12 h-[2px] bg-[#2563eb] rounded mb-8" />
+                <div className="w-12 h-[2px] bg-[#2563eb] rounded mb-6 sm:mb-8" />
 
-                <div className="flex items-center gap-4 mb-5">
+                <div className="flex items-center gap-4 mb-4 sm:mb-5">
                   <div className="w-10 h-10 rounded-full bg-[#2563eb]/10 flex items-center justify-center shrink-0">
                     <Mail className="w-4 h-4 text-[#2563eb]" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[#475569] text-[11px] font-medium uppercase tracking-wider">Email</p>
-                    <p className="text-[#0f172a] text-sm font-medium">{personalInfo.email}</p>
+                    <p className="text-[#0f172a] text-sm font-medium break-all">{personalInfo.email}</p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 mb-8">
+                <div className="flex items-center gap-4 mb-6 sm:mb-8">
                   <div className="w-10 h-10 rounded-full bg-[#2563eb]/10 flex items-center justify-center shrink-0">
                     <MapPin className="w-4 h-4 text-[#2563eb]" />
                   </div>
@@ -173,8 +173,8 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
                 </div>
               </div>
 
-              {/* Right: Form */}
-              <div className="p-8 md:p-10 bg-white">
+              {/* Right (top on mobile): Form */}
+              <div className="order-1 md:order-2 p-6 sm:p-8 md:p-10 bg-white pt-12 md:pt-10">
                 {status === 'success' ? (
                   <motion.div
                     className="flex flex-col items-center justify-center h-full text-center py-8"

@@ -84,7 +84,7 @@ const Footer = ({ personalInfo }) => {
               onClick={() => setIsContactOpen(true)}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
-              className="self-start sm:self-center inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold text-sm transition-colors shadow-[0_14px_32px_-8px_rgba(37,99,235,0.55)] shrink-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold text-sm transition-colors shadow-[0_14px_32px_-8px_rgba(37,99,235,0.55)] shrink-0"
             >
               Get in touch
               <ArrowUpRight className="w-4 h-4" />
@@ -93,21 +93,21 @@ const Footer = ({ personalInfo }) => {
 
           {/* Middle row: action pills + Quick Links cleanly aligned */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 py-7 border-b border-white/15">
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 text-white hover:bg-[#2563eb] hover:border-[#2563eb] transition-colors text-xs sm:text-sm font-medium"
+                className="inline-flex items-center justify-center sm:justify-start gap-2 px-5 py-2.5 rounded-full border border-white/20 text-white hover:bg-[#2563eb] hover:border-[#2563eb] transition-colors text-xs sm:text-sm font-medium break-all sm:break-normal"
               >
-                <Mail className="w-4 h-4" />
+                <Mail className="w-4 h-4 shrink-0" />
                 {personalInfo.email}
               </a>
               <a
                 href={personalInfo.resumeLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 text-white hover:bg-white hover:text-[#0f172a] hover:border-white transition-colors text-xs sm:text-sm font-medium"
+                className="inline-flex items-center justify-center sm:justify-start gap-2 px-5 py-2.5 rounded-full border border-white/20 text-white hover:bg-white hover:text-[#0f172a] hover:border-white transition-colors text-xs sm:text-sm font-medium"
               >
-                <Download className="w-4 h-4" />
+                <Download className="w-4 h-4 shrink-0" />
                 Download Resume
               </a>
             </div>

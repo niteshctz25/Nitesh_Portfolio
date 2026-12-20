@@ -92,7 +92,7 @@ const AboutSection = ({ personalInfo }) => {
               <h4 className="font-mono-tech text-[11px] font-medium uppercase tracking-widest text-[#475569] mb-2.5">
                 Core Expertise
               </h4>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                 {highlights.map((item, index) => (
                   <HighlightCard key={item.text} {...item} index={index} />
                 ))}
