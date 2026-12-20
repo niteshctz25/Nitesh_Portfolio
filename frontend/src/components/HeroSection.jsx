@@ -1,13 +1,14 @@
 import { motion } from 'framer-motion';
 import { useState, useEffect, useCallback } from 'react';
-import { Code, Database, Zap } from 'lucide-react';
+import { Briefcase, Clock, Zap, MapPin, ArrowDown, CheckCircle2, Cpu } from 'lucide-react';
 import AnimatedBackground from './hero/AnimatedBackground';
 import ProfileImage from './hero/ProfileImage';
-import StatCard from './hero/StatCard';
+import ContactModal from './ContactModal';
 
 const HeroSection = ({ personalInfo }) => {
   const [text, setText] = useState('');
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isContactOpen, setIsContactOpen] = useState(false);
   const fullText = `Hi, I'm ${personalInfo.name}`;
 
   useEffect(() => {
@@ -18,12 +19,11 @@ const HeroSection = ({ personalInfo }) => {
       if (index < fullText.length) {
         setText(fullText.slice(0, index + 1));
         index++;
-        timeout = setTimeout(typeText, 80);
+        timeout = setTimeout(typeText, 65);
       }
     };
 
     typeText();
-
     return () => clearTimeout(timeout);
   }, [fullText]);
 
@@ -31,69 +31,166 @@ const HeroSection = ({ personalInfo }) => {
     const rect = e.currentTarget.getBoundingClientRect();
     setMousePosition({
       x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
+      y: e.clientY - rect.top
     });
   }, []);
 
-  const stats = [
-    { icon: Code, label: 'Experience', value: personalInfo.experience, color: '#38bdf8' },
-    { icon: Database, label: 'Role', value: 'QA Engineer', color: '#7dd3fc' },
-    { icon: Zap, label: 'Focus', value: 'Driver Testing', color: '#0ea5e9' }
+  const scrollToProjects = () => {
+    const el = document.getElementById('projects');
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.pageYOffset - 76;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  };
+
+  const chips = [
+    { icon: Clock, text: `${personalInfo.experience} Experience` },
+    { icon: Briefcase, text: 'QA-1 @ CData' },
+    { icon: Zap, text: 'Driver Testing' },
+    { icon: MapPin, text: 'Lucknow, India' }
   ];
 
   return (
-    <section 
-      className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 relative overflow-hidden px-4"
+    <section
+      className="min-h-screen flex items-center relative overflow-hidden pt-28 pb-20 px-5 sm:px-8 border-b border-[#e2e8f0]"
       onMouseMove={handleMouseMove}
     >
       <AnimatedBackground mousePosition={mousePosition} />
 
-      <div className="max-w-5xl mx-auto text-center relative z-10">
-        <ProfileImage profileImage={personalInfo.profileImage} name={personalInfo.name} />
+      <div className="max-w-7xl mx-auto w-full relative z-10">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left: Identity & CTAs */}
+          <div className="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="font-mono-tech text-xs font-medium uppercase tracking-[0.12em] text-[#0284c7] mb-4"
+            >
+              {personalInfo.role}
+            </motion.p>
 
-        <motion.h1
-          className="text-5xl md:text-7xl font-bold mb-6 text-white"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-        >
-          {text}
-          <motion.span 
-            className="inline-block w-1 h-16 bg-sky-400 ml-2"
-            animate={{ opacity: [1, 0, 1] }}
-            transition={{ duration: 0.8, repeat: Infinity }}
-          />
-        </motion.h1>
+            <motion.h1
+              className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.035em] leading-[1.08] text-[#0f172a] mb-4 min-h-[1.2em]"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1, duration: 0.5 }}
+            >
+              {text}
+              <motion.span
+                className="inline-block w-[3px] h-[0.9em] bg-[#2563eb] ml-1.5 align-middle"
+                animate={{ opacity: [1, 0, 1] }}
+                transition={{ duration: 0.8, repeat: Infinity }}
+              />
+            </motion.h1>
 
-        <motion.p
-          className="text-xl md:text-2xl text-sky-400 mb-4 font-semibold"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-        >
-          {personalInfo.role}
-        </motion.p>
+            <motion.p
+              className="text-lg sm:text-xl font-medium text-[#334155] mb-5 tracking-tight"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.45 }}
+            >
+              Engineering reliability, speed &amp; intelligent test automation
+            </motion.p>
 
-        <motion.p
-          className="text-lg text-gray-400 max-w-2xl mx-auto mb-12"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-        >
-          {personalInfo.bio.slice(0, 150)}...
-        </motion.p>
+            <motion.p
+              className="text-base sm:text-[17px] text-[#475569] max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.28, duration: 0.45 }}
+            >
+              {personalInfo.bio}
+            </motion.p>
 
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.4 }}
-        >
-          {stats.map((stat, index) => (
-            <StatCard key={stat.label} {...stat} index={index} />
-          ))}
-        </motion.div>
+            {/* Real metric & role chips */}
+            <motion.div
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-9"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.36, duration: 0.45 }}
+            >
+              {chips.map(({ icon: Icon, text: chipText }) => (
+                <span
+                  key={chipText}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-[#e2e8f0] text-[#0f172a] text-xs font-medium shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
+                >
+                  <Icon className="w-3.5 h-3.5 text-[#2563eb]" />
+                  {chipText}
+                </span>
+              ))}
+            </motion.div>
+
+            {/* Action buttons */}
+            <motion.div
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.44, duration: 0.45 }}
+            >
+              <motion.button
+                onClick={scrollToProjects}
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium text-sm sm:text-base transition-colors shadow-[0_12px_28px_-10px_rgba(37,99,235,0.5)]"
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                Explore Projects
+                <ArrowDown className="w-4 h-4" />
+              </motion.button>
+              <motion.button
+                onClick={() => setIsContactOpen(true)}
+                className="px-7 py-3.5 rounded-full bg-white hover:bg-[#0f172a] text-[#0f172a] hover:text-white border border-[#cbd5e1] hover:border-[#0f172a] font-medium text-sm sm:text-base transition-colors"
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                Get in touch
+              </motion.button>
+            </motion.div>
+          </div>
+
+          {/* Right: Portrait with subtle real-project highlight cards */}
+          <div className="lg:col-span-5 flex justify-center order-1 lg:order-2">
+            <div className="relative">
+              <ProfileImage profileImage={personalInfo.profileImage} name={personalInfo.name} />
+
+              {/* Real project card 1: cdata-qa-mcp */}
+              <motion.div
+                initial={{ opacity: 0, x: -18, y: 8 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                transition={{ delay: 0.55, duration: 0.5 }}
+                className="hidden sm:flex items-center gap-2.5 bg-white border border-[#e2e8f0] rounded-xl px-4 py-2.5 shadow-[0_14px_30px_-10px_rgba(15,23,42,0.14)] absolute -left-8 bottom-8"
+              >
+                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                <div className="text-left leading-tight">
+                  <p className="font-mono-tech text-[11px] font-medium text-[#0f172a]">cdata-qa-mcp</p>
+                  <p className="text-[10px] text-[#64748b]">MCP &amp; QA Hub</p>
+                </div>
+              </motion.div>
+
+              {/* Real project card 2: StockAgent */}
+              <motion.div
+                initial={{ opacity: 0, x: 18, y: -8 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                transition={{ delay: 0.65, duration: 0.5 }}
+                className="hidden sm:flex items-center gap-2.5 bg-white border border-[#e2e8f0] rounded-xl px-4 py-2.5 shadow-[0_14px_30px_-10px_rgba(15,23,42,0.14)] absolute -right-6 top-8"
+              >
+                <div className="w-7 h-7 rounded-lg bg-[#eff6ff] flex items-center justify-center shrink-0">
+                  <Cpu className="w-4 h-4 text-[#2563eb]" />
+                </div>
+                <div className="text-left leading-tight">
+                  <p className="font-mono-tech text-[11px] font-medium text-[#0f172a]">StockAgent</p>
+                  <p className="text-[10px] text-[#64748b]">Python · Gemini AI</p>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <ContactModal
+        isOpen={isContactOpen}
+        onClose={() => setIsContactOpen(false)}
+        personalInfo={personalInfo}
+      />
     </section>
   );
 };

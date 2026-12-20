@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { Card, CardContent } from './ui/card';
 import { Zap, Lock, Globe, Bot, Briefcase, MapPin, Mail } from 'lucide-react';
 import HighlightCard from './about/HighlightCard';
 import KeyFocusCard from './about/KeyFocusCard';
@@ -7,95 +6,79 @@ import CurrentWorkCard from './about/CurrentWorkCard';
 
 const AboutSection = ({ personalInfo }) => {
   const highlights = [
-    { icon: Zap, text: 'Driver & Connector Testing', color: '#38bdf8' },
-    { icon: Lock, text: 'OAuth/JWT/SSO', color: '#7dd3fc' },
-    { icon: Globe, text: 'REST/SOAP APIs', color: '#0ea5e9' },
-    { icon: Bot, text: 'AI-Driven QA', color: '#bae6fd' }
+    { icon: Zap, text: 'Driver & Connector Testing', color: '#2563eb' },
+    { icon: Lock, text: 'OAuth / JWT / SSO', color: '#0891b2' },
+    { icon: Globe, text: 'REST & SOAP APIs', color: '#059669' },
+    { icon: Bot, text: 'AI-Driven QA', color: '#7c3aed' }
   ];
 
   return (
-    <section id="about" className="py-20 px-4 bg-gray-900">
+    <section id="about" className="py-24 px-5 sm:px-8 bg-white border-t border-[#e2e8f0]">
       <div className="max-w-7xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          className="mb-14"
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-4xl font-bold text-center mb-3 text-white">
-            About Me
+          <span className="section-label mb-4">01 — About</span>
+          <h2 className="text-4xl md:text-5xl font-medium tracking-[-0.03em] text-[#0f172a] max-w-3xl leading-[1.12]">
+            Building reliable test automation and AI-powered QA workflows.
           </h2>
-          <p className="text-center text-gray-400 mb-12 max-w-2xl mx-auto">
-            Passionate QA Engineer specializing in driver testing and AI-powered automation
-          </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-8">
-          {/* Left: Main Bio Card */}
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left: Bio Editorial Card */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            className="lg:col-span-6"
+            initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.55 }}
           >
-            <Card className="bg-gradient-to-br from-gray-800 to-gray-800/50 border-gray-700 h-full hover:border-sky-400/50 transition-all duration-300">
-              <CardContent className="p-8">
-                {/* Name & Role */}
-                <div className="mb-6">
-                  <h3 className="text-3xl font-bold text-white mb-2">
-                    {personalInfo.name}
-                  </h3>
-                  <div className="flex items-center gap-2 text-sky-400 mb-3">
-                    <Briefcase className="w-5 h-5" />
-                    <p className="text-xl font-semibold">
-                      {personalInfo.role}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2 text-gray-400 mb-4">
-                    <MapPin className="w-4 h-4" />
-                    <p className="text-sm">
-                      {personalInfo.experience} of Professional Experience
-                    </p>
-                  </div>
-                </div>
+            <div className="bg-[#f8fafc] border border-[#e2e8f0] rounded-2xl p-8 md:p-10">
+              <h3 className="text-2xl md:text-3xl font-medium text-[#0f172a] tracking-tight mb-3">
+                {personalInfo.name}
+              </h3>
 
-                <div className="h-px bg-gradient-to-r from-sky-400/50 via-sky-300/30 to-transparent mb-6" />
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-6 text-sm">
+                <span className="inline-flex items-center gap-2 text-[#2563eb] font-medium">
+                  <Briefcase className="w-4 h-4" />
+                  {personalInfo.role}
+                </span>
+                <span className="inline-flex items-center gap-2 text-[#475569]">
+                  <MapPin className="w-4 h-4" />
+                  {personalInfo.experience} experience
+                </span>
+              </div>
 
-                {/* Bio Text */}
-                <div className="space-y-4">
-                  <p className="text-gray-300 leading-relaxed">
-                    {personalInfo.bio}
-                  </p>
-                </div>
+              <div className="h-px bg-[#e2e8f0] mb-6" />
 
-                <div className="h-px bg-gradient-to-r from-transparent via-sky-300/30 to-sky-400/50 my-6" />
+              <p className="text-[#0f172a]/85 text-base md:text-lg leading-relaxed mb-8">
+                {personalInfo.bio}
+              </p>
 
-                {/* Contact Info */}
-                <div className="flex items-center gap-2 text-gray-400">
-                  <Mail className="w-4 h-4" />
-                  <a 
-                    href={`mailto:${personalInfo.email}`}
-                      className="text-sm hover:text-sky-400 transition-colors"
-                  >
-                    {personalInfo.email}
-                  </a>
-                </div>
-              </CardContent>
-            </Card>
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="inline-flex items-center gap-2.5 text-sm font-medium text-[#0f172a] hover:text-[#2563eb] transition-colors border-b border-[#0f172a]/25 hover:border-[#2563eb] pb-1"
+              >
+                <Mail className="w-4 h-4" />
+                {personalInfo.email}
+              </a>
+            </div>
           </motion.div>
 
-          {/* Right: Expertise Grid */}
+          {/* Right: Core Expertise, Focus & Current Work */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            className="lg:col-span-6 space-y-6"
+            initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="space-y-6"
+            transition={{ duration: 0.55 }}
           >
-            {/* Core Expertise */}
             <div>
-              <h4 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-                <div className="w-1 h-6 bg-gradient-to-b from-sky-400 to-sky-300 rounded" />
+              <h4 className="text-xs font-medium uppercase tracking-widest text-[#475569] mb-4">
                 Core Expertise
               </h4>
               <div className="grid grid-cols-2 gap-4">
@@ -105,10 +88,7 @@ const AboutSection = ({ personalInfo }) => {
               </div>
             </div>
 
-            {/* Key Focus Areas */}
             <KeyFocusCard />
-
-            {/* Current Work */}
             <CurrentWorkCard />
           </motion.div>
         </div>

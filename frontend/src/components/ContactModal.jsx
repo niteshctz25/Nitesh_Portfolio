@@ -4,7 +4,7 @@ import { X, Mail, MapPin, Send, Instagram, Linkedin, Loader2, CheckCircle } from
 
 const ContactModal = ({ isOpen, onClose, personalInfo }) => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState('idle'); // idle | sending | success | error
+  const [status, setStatus] = useState('idle');
   const [errorMsg, setErrorMsg] = useState('');
 
   const handleChange = (e) => {
@@ -17,7 +17,6 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
     setErrorMsg('');
 
     try {
-      // Use Formsubmit.co — free, no signup, sends email directly
       const response = await fetch('https://formsubmit.co/ajax/niteshsingh15151@gmail.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -25,8 +24,8 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
           name: formData.name,
           email: formData.email,
           message: formData.message,
-          _subject: `Portfolio Contact from ${formData.name}`,
-        }),
+          _subject: `Portfolio Contact from ${formData.name}`
+        })
       });
 
       if (!response.ok) throw new Error('Failed');
@@ -61,7 +60,7 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
         >
           {/* Backdrop */}
           <motion.div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#0f172a]/55 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -70,68 +69,64 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
 
           {/* Modal */}
           <motion.div
-            className="relative w-full max-w-4xl bg-gray-900 border border-gray-700 rounded-2xl overflow-hidden shadow-2xl"
-            initial={{ scale: 0.9, opacity: 0, y: 30 }}
+            className="relative w-full max-w-4xl bg-white border border-[#e2e8f0] rounded-3xl overflow-hidden shadow-2xl"
+            initial={{ scale: 0.94, opacity: 0, y: 24 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.9, opacity: 0, y: 30 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+            exit={{ scale: 0.94, opacity: 0, y: 24 }}
+            transition={{ type: 'spring', damping: 26, stiffness: 300 }}
           >
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 z-10 p-2 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white transition-all"
+              aria-label="Close contact dialog"
+              className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#f8fafc] hover:bg-[#0f172a] text-[#0f172a] hover:text-white flex items-center justify-center transition-colors"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
 
             <div className="grid md:grid-cols-2">
               {/* Left: Contact Info */}
-              <div className="p-8 md:p-10 bg-gradient-to-br from-gray-900 to-gray-800">
-                <p className="text-sky-400 text-sm font-semibold tracking-widest uppercase mb-3">
+              <div className="p-8 md:p-10 bg-[#f8fafc]">
+                <p className="text-[#2563eb] text-xs font-semibold tracking-widest uppercase mb-3">
                   Get in Touch
                 </p>
-                <h2 className="text-3xl font-bold text-white mb-2">
-                  Let's Connect & {' '}
-                  <span className="bg-gradient-to-r from-sky-400 to-cyan-300 bg-clip-text text-transparent">
-                    Collaborate
-                  </span>
+                <h2 className="text-3xl font-medium tracking-tight text-[#0f172a] mb-3">
+                  Let&apos;s Connect &amp; Collaborate
                 </h2>
-                <p className="text-gray-400 text-sm leading-relaxed mb-8">
-                  Whether you want to discuss testing, automation, AI-driven QA, or potential collaborations, I'd love to hear from you.
+                <p className="text-[#475569] text-sm leading-relaxed mb-8">
+                  Whether you want to discuss testing, automation, AI-driven QA, or potential collaborations, I&apos;d love to hear from you.
                 </p>
 
-                <div className="w-12 h-1 bg-gradient-to-r from-sky-400 to-cyan-300 rounded mb-8" />
+                <div className="w-12 h-[2px] bg-[#2563eb] rounded mb-8" />
 
-                {/* Email */}
                 <div className="flex items-center gap-4 mb-5">
-                  <div className="w-10 h-10 rounded-full bg-sky-500/10 border border-sky-500/30 flex items-center justify-center">
-                    <Mail className="w-4 h-4 text-sky-400" />
+                  <div className="w-10 h-10 rounded-full bg-[#2563eb]/10 flex items-center justify-center shrink-0">
+                    <Mail className="w-4 h-4 text-[#2563eb]" />
                   </div>
                   <div>
-                    <p className="text-sky-400 text-xs font-semibold uppercase tracking-wider">Email</p>
-                    <p className="text-white text-sm">{personalInfo.email}</p>
+                    <p className="text-[#475569] text-[11px] font-medium uppercase tracking-wider">Email</p>
+                    <p className="text-[#0f172a] text-sm font-medium">{personalInfo.email}</p>
                   </div>
                 </div>
 
-                {/* Location */}
                 <div className="flex items-center gap-4 mb-8">
-                  <div className="w-10 h-10 rounded-full bg-sky-500/10 border border-sky-500/30 flex items-center justify-center">
-                    <MapPin className="w-4 h-4 text-sky-400" />
+                  <div className="w-10 h-10 rounded-full bg-[#2563eb]/10 flex items-center justify-center shrink-0">
+                    <MapPin className="w-4 h-4 text-[#2563eb]" />
                   </div>
                   <div>
-                    <p className="text-sky-400 text-xs font-semibold uppercase tracking-wider">Location</p>
-                    <p className="text-white text-sm">Lucknow, India</p>
+                    <p className="text-[#475569] text-[11px] font-medium uppercase tracking-wider">Location</p>
+                    <p className="text-[#0f172a] text-sm font-medium">Lucknow, India</p>
                   </div>
                 </div>
 
-                {/* Social */}
-                <p className="text-sky-400 text-xs font-semibold uppercase tracking-wider mb-3">Follow Me</p>
-                <div className="flex gap-3">
+                <p className="text-[#475569] text-[11px] font-medium uppercase tracking-wider mb-3">Follow Me</p>
+                <div className="flex gap-2.5">
                   <a
                     href={personalInfo.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 hover:bg-sky-500/20 transition-all"
+                    aria-label="Instagram"
+                    className="w-10 h-10 rounded-full bg-white border border-[#cbd5e1] flex items-center justify-center text-[#0f172a] hover:bg-[#2563eb] hover:text-white hover:border-[#2563eb] transition-colors"
                   >
                     <Instagram className="w-4 h-4" />
                   </a>
@@ -139,7 +134,8 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
                     href={personalInfo.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 rounded-full bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 hover:bg-sky-500/20 transition-all"
+                    aria-label="LinkedIn"
+                    className="w-10 h-10 rounded-full bg-white border border-[#cbd5e1] flex items-center justify-center text-[#0f172a] hover:bg-[#2563eb] hover:text-white hover:border-[#2563eb] transition-colors"
                   >
                     <Linkedin className="w-4 h-4" />
                   </a>
@@ -147,21 +143,23 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
               </div>
 
               {/* Right: Form */}
-              <div className="p-8 md:p-10 bg-gray-850">
+              <div className="p-8 md:p-10 bg-white">
                 {status === 'success' ? (
                   <motion.div
-                    className="flex flex-col items-center justify-center h-full text-center"
-                    initial={{ scale: 0.8, opacity: 0 }}
+                    className="flex flex-col items-center justify-center h-full text-center py-8"
+                    initial={{ scale: 0.9, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                   >
-                    <CheckCircle className="w-16 h-16 text-green-400 mb-4" />
-                    <h3 className="text-xl font-bold text-white mb-2">Message Sent!</h3>
-                    <p className="text-gray-400">Thank you! I'll get back to you soon.</p>
+                    <CheckCircle className="w-14 h-14 text-emerald-500 mb-4" />
+                    <h3 className="text-xl font-semibold text-[#0f172a] mb-2">Message Sent!</h3>
+                    <p className="text-[#475569] text-sm">Thank you! I&apos;ll get back to you soon.</p>
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5">
                     <div>
-                      <label className="block text-sm font-semibold text-white mb-2">Name</label>
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569] mb-2">
+                        Name
+                      </label>
                       <input
                         type="text"
                         name="name"
@@ -169,12 +167,14 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
                         onChange={handleChange}
                         placeholder="Your full name"
                         required
-                        className="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 outline-none transition-all text-sm"
+                        className="w-full px-4 py-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] text-[#0f172a] placeholder-[#8c9099] focus:bg-white focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/15 outline-none transition-all text-sm"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm font-semibold text-white mb-2">Email</label>
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569] mb-2">
+                        Email
+                      </label>
                       <input
                         type="email"
                         name="email"
@@ -182,12 +182,14 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
                         onChange={handleChange}
                         placeholder="your@email.com"
                         required
-                        className="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 outline-none transition-all text-sm"
+                        className="w-full px-4 py-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] text-[#0f172a] placeholder-[#8c9099] focus:bg-white focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/15 outline-none transition-all text-sm"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm font-semibold text-white mb-2">Message</label>
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569] mb-2">
+                        Message
+                      </label>
                       <textarea
                         name="message"
                         value={formData.message}
@@ -195,19 +197,19 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
                         placeholder="Share your thoughts, ideas, or just say hello..."
                         required
                         rows={4}
-                        className="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:border-sky-400 focus:ring-1 focus:ring-sky-400 outline-none transition-all text-sm resize-none"
+                        className="w-full px-4 py-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] text-[#0f172a] placeholder-[#8c9099] focus:bg-white focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/15 outline-none transition-all text-sm resize-none"
                       />
                     </div>
 
                     {errorMsg && (
-                      <p className="text-red-400 text-sm">{errorMsg}</p>
+                      <p className="text-rose-600 text-sm">{errorMsg}</p>
                     )}
 
                     <motion.button
                       type="submit"
                       disabled={status === 'sending'}
-                      className="w-full py-3 rounded-lg bg-gradient-to-r from-sky-500 to-cyan-400 text-white font-semibold flex items-center justify-center gap-2 hover:from-sky-600 hover:to-cyan-500 transition-all disabled:opacity-60"
-                      whileHover={{ scale: 1.02 }}
+                      className="w-full py-3.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-60 shadow-[0_10px_24px_-8px_rgba(37,99,235,0.5)]"
+                      whileHover={{ scale: 1.01 }}
                       whileTap={{ scale: 0.98 }}
                     >
                       {status === 'sending' ? (

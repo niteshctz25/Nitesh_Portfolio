@@ -1,39 +1,32 @@
 import { motion } from 'framer-motion';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
-import { Button } from '../ui/button';
 import { ExternalLink, Award } from 'lucide-react';
 
 const CertificateCard = ({ cert, index }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
+      transition={{ duration: 0.4, delay: index * 0.06 }}
+      whileHover={{ y: -3 }}
+      className="editorial-card p-6 h-full flex flex-col"
     >
-      <Card className="bg-gray-800 border-gray-700 hover:border-gray-600 transition-all duration-300 hover:shadow-lg hover:scale-105 h-full flex flex-col">
-        <CardHeader>
-          <div className="w-12 h-12 bg-blue-600/10 rounded-lg flex items-center justify-center mb-4">
-            <Award className="w-6 h-6 text-blue-500" />
-          </div>
-          <CardTitle className="text-lg text-gray-100 leading-snug">
-            {cert.name}
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="flex-1 flex flex-col justify-between">
-          <div className="mb-4">
-            <p className="text-sm text-gray-400 mb-1">{cert.issuer}</p>
-            <p className="text-xs text-gray-500">{cert.date}</p>
-          </div>
-          <Button
-            onClick={() => window.open(cert.url, '_blank')}
-            variant="outline"
-            className="w-full border-blue-600 text-blue-500 hover:bg-blue-600 hover:text-white"
-          >
-            <ExternalLink className="w-4 h-4 mr-2" />
-            View Certificate
-          </Button>
-        </CardContent>
-      </Card>
+      <div className="w-11 h-11 bg-[#eff6ff] rounded-xl flex items-center justify-center mb-4">
+        <Award className="w-5 h-5 text-[#2563eb]" />
+      </div>
+      <h3 className="text-base font-semibold text-[#0f172a] leading-snug mb-3">
+        {cert.name}
+      </h3>
+      <div className="mb-5 flex-1">
+        <p className="text-sm text-[#475569] mb-0.5">{cert.issuer}</p>
+        <p className="text-xs text-[#475569]/80 tabular-nums">{cert.date}</p>
+      </div>
+      <button
+        onClick={() => window.open(cert.url, '_blank')}
+        className="w-full py-2.5 rounded-full border border-[#0f172a]/20 text-[#0f172a] hover:bg-[#2563eb] hover:text-white hover:border-[#2563eb] text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
+      >
+        <ExternalLink className="w-3.5 h-3.5" />
+        View Certificate
+      </button>
     </motion.div>
   );
 };

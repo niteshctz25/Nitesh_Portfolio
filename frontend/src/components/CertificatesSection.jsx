@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from './ui/card';
-import { Award, BookOpen, Briefcase } from 'lucide-react';
+import { Award, BookOpen, Briefcase, ArrowUpRight } from 'lucide-react';
 
 const CertificatesSection = () => {
   const navigate = useNavigate();
@@ -12,7 +11,8 @@ const CertificatesSection = () => {
       title: 'Seminar Certificates',
       description: 'Technical seminars and workshops attended',
       icon: BookOpen,
-      color: '#3b82f6',
+      bg: '#eff6ff',
+      color: '#2563eb',
       count: '6',
       path: '/certificates/seminars'
     },
@@ -21,7 +21,8 @@ const CertificatesSection = () => {
       title: 'Internship Certificates',
       description: 'Professional internship completion certificates',
       icon: Briefcase,
-      color: '#8b5cf6',
+      bg: '#f5f3ff',
+      color: '#7c3aed',
       count: '6',
       path: '/certificates/internships'
     },
@@ -30,74 +31,78 @@ const CertificatesSection = () => {
       title: 'Courses & Training',
       description: 'Online courses and training programs',
       icon: Award,
-      color: '#10b981',
+      bg: '#ecfdf5',
+      color: '#059669',
       count: '10',
       path: '/certificates/courses'
     }
   ];
 
   return (
-    <section id="certificates" className="py-20 px-4 bg-gray-900">
+    <section id="certificates" className="py-24 px-5 sm:px-8 bg-white border-t border-[#e2e8f0]">
       <div className="max-w-7xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          className="mb-14"
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-4xl font-bold text-center mb-3 text-white">
-            Certificates
+          <span className="section-label mb-4">05 — Certificates</span>
+          <h2 className="text-4xl md:text-5xl font-medium tracking-[-0.03em] text-[#0f172a] mb-3">
+            Credentials & Learning
           </h2>
-          <p className="text-center text-gray-400 mb-12 max-w-2xl mx-auto">
-            Professional certifications, training programs, and achievements
+          <p className="text-[#475569] text-base max-w-2xl">
+            Verified seminars, internships, and technical training programs.
           </p>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-6">
           {categories.map((category, index) => {
             const Icon = category.icon;
-            
+
             return (
-              <motion.div
+              <motion.button
                 key={category.id}
-                initial={{ opacity: 0, y: 20 }}
+                type="button"
+                onClick={() => navigate(category.path)}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+                whileHover={{ y: -4 }}
+                className="editorial-card p-7 text-left flex flex-col h-full group w-full"
               >
-                <Card 
-                  className="bg-gray-800 border-gray-700 hover:border-gray-600 transition-all duration-300 cursor-pointer hover:shadow-xl hover:scale-105 h-full"
-                  onClick={() => navigate(category.path)}
-                >
-                  <CardHeader>
-                    <div className="flex items-center justify-between mb-4">
-                      <div 
-                        className="p-3 rounded-lg"
-                        style={{ backgroundColor: `${category.color}20` }}
-                      >
-                        <Icon className="w-8 h-8" style={{ color: category.color }} />
-                      </div>
-                      <span 
-                        className="text-sm font-semibold px-3 py-1 rounded-full"
-                        style={{ 
-                          backgroundColor: `${category.color}20`,
-                          color: category.color
-                        }}
-                      >
-                        {category.count}
-                      </span>
-                    </div>
-                    <CardTitle className="text-xl text-white">
-                      {category.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <CardDescription className="text-gray-400">
-                      {category.description}
-                    </CardDescription>
-                  </CardContent>
-                </Card>
-              </motion.div>
+                <div className="flex items-center justify-between mb-6 w-full">
+                  <div
+                    className="w-12 h-12 rounded-2xl flex items-center justify-center"
+                    style={{ backgroundColor: category.bg }}
+                  >
+                    <Icon className="w-5 h-5" style={{ color: category.color }} />
+                  </div>
+                  <span
+                    className="text-xs font-semibold px-3 py-1 rounded-full tabular-nums"
+                    style={{
+                      backgroundColor: category.bg,
+                      color: category.color
+                    }}
+                  >
+                    {category.count}
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-medium text-[#0f172a] tracking-tight mb-2 group-hover:text-[#2563eb] transition-colors">
+                  {category.title}
+                </h3>
+                <p className="text-[#475569] text-sm leading-relaxed flex-1 mb-5">
+                  {category.description}
+                </p>
+
+                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0f172a] group-hover:text-[#2563eb] transition-colors">
+                  View collection
+                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+              </motion.button>
             );
           })}
         </div>

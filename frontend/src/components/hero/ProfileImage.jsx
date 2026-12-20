@@ -3,37 +3,21 @@ import { motion } from 'framer-motion';
 const ProfileImage = ({ profileImage, name }) => {
   return (
     <motion.div
-      initial={{ scale: 0, opacity: 0 }}
+      initial={{ scale: 0.92, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className="mb-8 relative group"
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="relative flex items-center justify-center"
     >
-      <motion.div
-        whileHover={{ scale: 1.1, rotate: 5 }}
-        transition={{ type: "spring", stiffness: 300 }}
-        className="relative inline-block"
-      >
-        {/* Rotating Ring */}
-        <motion.div
-          className="absolute inset-0 rounded-full"
-          style={{
-            background: 'conic-gradient(from 0deg, #38bdf8, #7dd3fc, #38bdf8)',
-            padding: '4px',
-          }}
-          animate={{ rotate: 360 }}
-          transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-        >
-          <div className="w-full h-full rounded-full bg-gray-950" />
-        </motion.div>
-
-          <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-transparent relative z-10 shadow-2xl shadow-sky-400/20">
+      {/* Subtle cobalt halo ring */}
+      <div className="relative p-2.5 rounded-full bg-gradient-to-br from-[#2563eb]/25 via-[#0284c7]/15 to-transparent">
+        <div className="w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full overflow-hidden ring-[6px] ring-white shadow-[0_24px_60px_-15px_rgba(15,23,42,0.22)] bg-[#e2e8f0]">
           <img
             src={profileImage}
             alt={name}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+            className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
           />
         </div>
-      </motion.div>
+      </div>
     </motion.div>
   );
 };
