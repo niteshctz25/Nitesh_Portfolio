@@ -11,6 +11,15 @@ export const mockProjects = [
     language: "Java"
   },
   {
+    id: 6,
+    name: "StockAgent",
+    description: "AI-powered Indian stock market dashboard built with Streamlit and PostgreSQL featuring live NSE/BSE quotes, Groww portfolio P&L tracking, virtual paper trading, technical scanning, and scheduled Gemini AI research reports.",
+    techStack: ["Python", "Streamlit", "PostgreSQL", "Gemini AI", "GitHub Actions"],
+    github: "https://github.com/niteshctz25/StockAgent",
+    stars: 1,
+    language: "Python"
+  },
+  {
     id: 1,
     name: "Driver_Feature",
     description: "Check for null values, duplicate records, status of objects with row counts, and duplicate columns checker for data validation.",
