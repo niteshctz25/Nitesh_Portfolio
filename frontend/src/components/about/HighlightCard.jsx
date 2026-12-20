@@ -16,7 +16,7 @@ const HighlightCard = ({ icon: Icon, text, color, index }) => {
       >
         <Icon className="w-5 h-5" style={{ color }} />
       </div>
-      <p className="text-sm font-medium text-[#1b1c20]">
+      <p className="text-sm font-medium text-[#0f172a]">
         {text}
       </p>
     </motion.div>

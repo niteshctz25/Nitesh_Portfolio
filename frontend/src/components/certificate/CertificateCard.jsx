@@ -10,19 +10,19 @@ const CertificateCard = ({ cert, index }) => {
       whileHover={{ y: -3 }}
       className="editorial-card p-6 h-full flex flex-col"
     >
-      <div className="w-11 h-11 bg-[#eef0ff] rounded-xl flex items-center justify-center mb-4">
-        <Award className="w-5 h-5 text-[#4d55ea]" />
+      <div className="w-11 h-11 bg-[#eff6ff] rounded-xl flex items-center justify-center mb-4">
+        <Award className="w-5 h-5 text-[#2563eb]" />
       </div>
-      <h3 className="text-base font-semibold text-[#1b1c20] leading-snug mb-3">
+      <h3 className="text-base font-semibold text-[#0f172a] leading-snug mb-3">
         {cert.name}
       </h3>
       <div className="mb-5 flex-1">
-        <p className="text-sm text-[#5f636b] mb-0.5">{cert.issuer}</p>
-        <p className="text-xs text-[#5f636b]/80 tabular-nums">{cert.date}</p>
+        <p className="text-sm text-[#475569] mb-0.5">{cert.issuer}</p>
+        <p className="text-xs text-[#475569]/80 tabular-nums">{cert.date}</p>
       </div>
       <button
         onClick={() => window.open(cert.url, '_blank')}
-        className="w-full py-2.5 rounded-full border border-[#1b1c20]/20 text-[#1b1c20] hover:bg-[#4d55ea] hover:text-white hover:border-[#4d55ea] text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
+        className="w-full py-2.5 rounded-full border border-[#0f172a]/20 text-[#0f172a] hover:bg-[#2563eb] hover:text-white hover:border-[#2563eb] text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
       >
         <ExternalLink className="w-3.5 h-3.5" />
         View Certificate

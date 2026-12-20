@@ -15,7 +15,7 @@ const TechnologiesSection = ({ technologies }) => {
   };
 
   const categoryColors = {
-    'Languages': { bg: '#eef0ff', text: '#4d55ea' },
+    'Languages': { bg: '#eff6ff', text: '#2563eb' },
     'Web': { bg: '#ecfdf5', text: '#059669' },
     'Backend/APIs': { bg: '#f5f3ff', text: '#7c3aed' },
     'Auth': { bg: '#fff7ed', text: '#d97706' },
@@ -32,7 +32,7 @@ const TechnologiesSection = ({ technologies }) => {
   ];
 
   return (
-    <section id="technologies" className="py-24 px-5 sm:px-8 bg-white border-t border-[#1b1c20]/10">
+    <section id="technologies" className="py-24 px-5 sm:px-8 bg-white border-t border-[#e2e8f0]">
       <div className="max-w-7xl mx-auto">
         <motion.div
           className="mb-14"
@@ -42,10 +42,10 @@ const TechnologiesSection = ({ technologies }) => {
           transition={{ duration: 0.5 }}
         >
           <span className="section-label mb-4">03 — Technologies & Skills</span>
-          <h2 className="text-4xl md:text-5xl font-medium tracking-[-0.03em] text-[#1b1c20] mb-3">
+          <h2 className="text-4xl md:text-5xl font-medium tracking-[-0.03em] text-[#0f172a] mb-3">
             Technical Stack
           </h2>
-          <p className="text-[#5f636b] text-base max-w-2xl">
+          <p className="text-[#475569] text-base max-w-2xl">
             Core languages, testing tools, AI workflows, and cloud platforms grouped by domain.
           </p>
         </motion.div>
@@ -73,7 +73,7 @@ const TechnologiesSection = ({ technologies }) => {
                 >
                   <Icon className="w-6 h-6" style={{ color: palette.text }} />
                 </div>
-                <h3 className="text-lg font-semibold text-[#1b1c20] tracking-tight">
+                <h3 className="text-lg font-semibold text-[#0f172a] tracking-tight">
                   {category}
                 </h3>
                 <div className="flex flex-wrap justify-center gap-2">
@@ -96,7 +96,7 @@ const TechnologiesSection = ({ technologies }) => {
         </div>
 
         <motion.div
-          className="mt-14 pt-12 border-t border-[#1b1c20]/10 grid grid-cols-2 md:grid-cols-4 gap-6"
+          className="mt-14 pt-12 border-t border-[#e2e8f0] grid grid-cols-2 md:grid-cols-4 gap-6"
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -104,10 +104,10 @@ const TechnologiesSection = ({ technologies }) => {
         >
           {statsData.map((stat) => (
             <div key={stat.label} className="text-center md:text-left">
-              <div className="text-4xl md:text-5xl font-medium text-[#1b1c20] tabular-nums tracking-tight mb-1">
+              <div className="text-4xl md:text-5xl font-medium text-[#0f172a] tabular-nums tracking-tight mb-1">
                 {stat.count}
               </div>
-              <div className="text-xs font-medium text-[#5f636b] uppercase tracking-widest">
+              <div className="text-xs font-medium text-[#475569] uppercase tracking-widest">
                 {stat.label}
               </div>
             </div>

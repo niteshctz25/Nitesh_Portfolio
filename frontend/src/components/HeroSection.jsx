@@ -1,9 +1,8 @@
 import { motion } from 'framer-motion';
 import { useState, useCallback } from 'react';
-import { Code, Database, Zap, Globe, ArrowDownRight } from 'lucide-react';
+import { Briefcase, Clock, Sparkles, MapPin, ArrowDown, CheckCircle2, Cpu } from 'lucide-react';
 import AnimatedBackground from './hero/AnimatedBackground';
 import ProfileImage from './hero/ProfileImage';
-import StatCard from './hero/StatCard';
 import ContactModal from './ContactModal';
 
 const HeroSection = ({ personalInfo }) => {
@@ -26,112 +25,142 @@ const HeroSection = ({ personalInfo }) => {
     }
   };
 
-  const stats = [
-    { icon: Code, label: 'Experience', value: personalInfo.experience },
-    { icon: Database, label: 'Role', value: 'QA Engineer' },
-    { icon: Zap, label: 'Focus', value: 'Driver & AI QA' }
+  const chips = [
+    { icon: Clock, text: `${personalInfo.experience} Experience` },
+    { icon: Briefcase, text: 'QA-1 @ CData' },
+    { icon: Sparkles, text: 'AI Automation' },
+    { icon: MapPin, text: 'Lucknow, India' }
   ];
 
   return (
     <section
-      className="min-h-screen flex items-center justify-center relative overflow-hidden pt-24 pb-20 px-5 sm:px-8"
+      className="min-h-screen flex items-center relative overflow-hidden pt-28 pb-20 px-5 sm:px-8 border-b border-[#e2e8f0]"
       onMouseMove={handleMouseMove}
     >
       <AnimatedBackground mousePosition={mousePosition} />
 
-      {/* Reference-inspired docked location hanger pill (desktop) */}
-      <motion.div
-        initial={{ x: -80, opacity: 0 }}
-        animate={{ x: 0, opacity: 1 }}
-        transition={{ delay: 0.4, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden lg:flex items-center gap-4 bg-[#17181c] text-white pl-7 pr-3 py-3 rounded-r-full absolute left-0 top-[44%] z-20 shadow-[0_14px_34px_-10px_rgba(23,24,28,0.35)]"
-      >
-        <div className="text-left leading-tight">
-          <p className="text-[11px] text-white/65">Located in</p>
-          <p className="text-sm font-medium">Lucknow, India</p>
+      <div className="max-w-7xl mx-auto w-full relative z-10">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left: Identity & CTAs */}
+          <div className="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="font-mono-tech text-xs font-medium uppercase tracking-[0.12em] text-[#0284c7] mb-4"
+            >
+              QA &amp; AI Automation Engineer
+            </motion.p>
+
+            <motion.h1
+              className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.04em] leading-[1.03] text-[#0f172a] mb-4"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1, duration: 0.5 }}
+            >
+              {personalInfo.name}
+            </motion.h1>
+
+            <motion.p
+              className="text-xl sm:text-2xl font-medium text-[#334155] mb-5 tracking-tight"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.45 }}
+            >
+              Engineering reliability, speed &amp; intelligent test automation
+            </motion.p>
+
+            <motion.p
+              className="text-base sm:text-[17px] text-[#475569] max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.28, duration: 0.45 }}
+            >
+              {personalInfo.bio}
+            </motion.p>
+
+            {/* Real metric & role chips */}
+            <motion.div
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-9"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.36, duration: 0.45 }}
+            >
+              {chips.map(({ icon: Icon, text }) => (
+                <span
+                  key={text}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-[#e2e8f0] text-[#0f172a] text-xs font-medium shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
+                >
+                  <Icon className="w-3.5 h-3.5 text-[#2563eb]" />
+                  {text}
+                </span>
+              ))}
+            </motion.div>
+
+            {/* Action buttons */}
+            <motion.div
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.44, duration: 0.45 }}
+            >
+              <motion.button
+                onClick={scrollToProjects}
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium text-sm sm:text-base transition-colors shadow-[0_12px_28px_-10px_rgba(37,99,235,0.5)]"
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                Explore Projects
+                <ArrowDown className="w-4 h-4" />
+              </motion.button>
+              <motion.button
+                onClick={() => setIsContactOpen(true)}
+                className="px-7 py-3.5 rounded-full bg-white hover:bg-[#0f172a] text-[#0f172a] hover:text-white border border-[#cbd5e1] hover:border-[#0f172a] font-medium text-sm sm:text-base transition-colors"
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                Get in touch
+              </motion.button>
+            </motion.div>
+          </div>
+
+          {/* Right: Portrait with subtle real-project highlight cards */}
+          <div className="lg:col-span-5 flex justify-center order-1 lg:order-2">
+            <div className="relative">
+              <ProfileImage profileImage={personalInfo.profileImage} name={personalInfo.name} />
+
+              {/* Real project card 1: cdata-qa-mcp */}
+              <motion.div
+                initial={{ opacity: 0, x: -18, y: 8 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                transition={{ delay: 0.55, duration: 0.5 }}
+                className="hidden sm:flex items-center gap-2.5 bg-white border border-[#e2e8f0] rounded-xl px-4 py-2.5 shadow-[0_14px_30px_-10px_rgba(15,23,42,0.14)] absolute -left-8 bottom-8"
+              >
+                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                <div className="text-left leading-tight">
+                  <p className="font-mono-tech text-[11px] font-medium text-[#0f172a]">cdata-qa-mcp</p>
+                  <p className="text-[10px] text-[#64748b]">MCP &amp; QA Hub</p>
+                </div>
+              </motion.div>
+
+              {/* Real project card 2: StockAgent */}
+              <motion.div
+                initial={{ opacity: 0, x: 18, y: -8 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                transition={{ delay: 0.65, duration: 0.5 }}
+                className="hidden sm:flex items-center gap-2.5 bg-white border border-[#e2e8f0] rounded-xl px-4 py-2.5 shadow-[0_14px_30px_-10px_rgba(15,23,42,0.14)] absolute -right-6 top-8"
+              >
+                <div className="w-7 h-7 rounded-lg bg-[#eff6ff] flex items-center justify-center shrink-0">
+                  <Cpu className="w-4 h-4 text-[#2563eb]" />
+                </div>
+                <div className="text-left leading-tight">
+                  <p className="font-mono-tech text-[11px] font-medium text-[#0f172a]">StockAgent</p>
+                  <p className="text-[10px] text-[#64748b]">Python · Gemini AI</p>
+                </div>
+              </motion.div>
+            </div>
+          </div>
         </div>
-        <div className="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center">
-          <Globe className="w-5 h-5 text-white globe-spin" />
-        </div>
-      </motion.div>
-
-      <div className="max-w-4xl mx-auto text-center relative z-10 w-full">
-        <ProfileImage profileImage={personalInfo.profileImage} name={personalInfo.name} />
-
-        {/* Mobile location badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15 }}
-          className="inline-flex lg:hidden items-center gap-2 bg-[#17181c] text-white px-4 py-1.5 rounded-full text-xs font-medium mb-6"
-        >
-          <Globe className="w-3.5 h-3.5 globe-spin" />
-          <span>Lucknow, India</span>
-        </motion.div>
-
-        <motion.h1
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-medium tracking-[-0.035em] leading-[1.06] text-[#1b1c20] mb-5"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.55 }}
-        >
-          Hi, I&apos;m {personalInfo.name}
-        </motion.h1>
-
-        <motion.div
-          className="inline-flex items-center gap-2 text-lg sm:text-xl md:text-2xl font-medium text-[#4d55ea] mb-5"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.28, duration: 0.5 }}
-        >
-          <ArrowDownRight className="w-5 h-5" />
-          <span>{personalInfo.role}</span>
-        </motion.div>
-
-        <motion.p
-          className="text-base sm:text-lg text-[#5f636b] max-w-2xl mx-auto mb-10 leading-relaxed"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.38, duration: 0.5 }}
-        >
-          {personalInfo.bio}
-        </motion.p>
-
-        {/* Action buttons */}
-        <motion.div
-          className="flex flex-wrap items-center justify-center gap-4 mb-14"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.48, duration: 0.5 }}
-        >
-          <motion.button
-            onClick={scrollToProjects}
-            className="px-7 py-3.5 rounded-full bg-[#4d55ea] hover:bg-[#363dbd] text-white font-medium text-sm sm:text-base transition-colors shadow-[0_12px_28px_-10px_rgba(77,85,234,0.55)]"
-            whileHover={{ scale: 1.03, y: -2 }}
-            whileTap={{ scale: 0.97 }}
-          >
-            Explore Projects
-          </motion.button>
-          <motion.button
-            onClick={() => setIsContactOpen(true)}
-            className="px-7 py-3.5 rounded-full bg-white hover:bg-[#1b1c20] text-[#1b1c20] hover:text-white border border-[#1b1c20]/20 font-medium text-sm sm:text-base transition-colors"
-            whileHover={{ scale: 1.03, y: -2 }}
-            whileTap={{ scale: 0.97 }}
-          >
-            Get in touch
-          </motion.button>
-        </motion.div>
-
-        <motion.div
-          className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.58, duration: 0.5 }}
-        >
-          {stats.map((stat) => (
-            <StatCard key={stat.label} {...stat} />
-          ))}
-        </motion.div>
       </div>
 
       <ContactModal

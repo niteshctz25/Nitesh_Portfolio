@@ -60,7 +60,7 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
         >
           {/* Backdrop */}
           <motion.div
-            className="absolute inset-0 bg-[#17181c]/55 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#0f172a]/55 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -69,7 +69,7 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
 
           {/* Modal */}
           <motion.div
-            className="relative w-full max-w-4xl bg-white border border-[#1b1c20]/10 rounded-3xl overflow-hidden shadow-2xl"
+            className="relative w-full max-w-4xl bg-white border border-[#e2e8f0] rounded-3xl overflow-hidden shadow-2xl"
             initial={{ scale: 0.94, opacity: 0, y: 24 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.94, opacity: 0, y: 24 }}
@@ -79,54 +79,54 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
             <button
               onClick={onClose}
               aria-label="Close contact dialog"
-              className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#f3f4f5] hover:bg-[#1b1c20] text-[#1b1c20] hover:text-white flex items-center justify-center transition-colors"
+              className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#f8fafc] hover:bg-[#0f172a] text-[#0f172a] hover:text-white flex items-center justify-center transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
 
             <div className="grid md:grid-cols-2">
               {/* Left: Contact Info */}
-              <div className="p-8 md:p-10 bg-[#f3f4f5]">
-                <p className="text-[#4d55ea] text-xs font-semibold tracking-widest uppercase mb-3">
+              <div className="p-8 md:p-10 bg-[#f8fafc]">
+                <p className="text-[#2563eb] text-xs font-semibold tracking-widest uppercase mb-3">
                   Get in Touch
                 </p>
-                <h2 className="text-3xl font-medium tracking-tight text-[#1b1c20] mb-3">
+                <h2 className="text-3xl font-medium tracking-tight text-[#0f172a] mb-3">
                   Let&apos;s Connect &amp; Collaborate
                 </h2>
-                <p className="text-[#5f636b] text-sm leading-relaxed mb-8">
+                <p className="text-[#475569] text-sm leading-relaxed mb-8">
                   Whether you want to discuss testing, automation, AI-driven QA, or potential collaborations, I&apos;d love to hear from you.
                 </p>
 
-                <div className="w-12 h-[2px] bg-[#4d55ea] rounded mb-8" />
+                <div className="w-12 h-[2px] bg-[#2563eb] rounded mb-8" />
 
                 <div className="flex items-center gap-4 mb-5">
-                  <div className="w-10 h-10 rounded-full bg-[#4d55ea]/10 flex items-center justify-center shrink-0">
-                    <Mail className="w-4 h-4 text-[#4d55ea]" />
+                  <div className="w-10 h-10 rounded-full bg-[#2563eb]/10 flex items-center justify-center shrink-0">
+                    <Mail className="w-4 h-4 text-[#2563eb]" />
                   </div>
                   <div>
-                    <p className="text-[#5f636b] text-[11px] font-medium uppercase tracking-wider">Email</p>
-                    <p className="text-[#1b1c20] text-sm font-medium">{personalInfo.email}</p>
+                    <p className="text-[#475569] text-[11px] font-medium uppercase tracking-wider">Email</p>
+                    <p className="text-[#0f172a] text-sm font-medium">{personalInfo.email}</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-4 mb-8">
-                  <div className="w-10 h-10 rounded-full bg-[#4d55ea]/10 flex items-center justify-center shrink-0">
-                    <MapPin className="w-4 h-4 text-[#4d55ea]" />
+                  <div className="w-10 h-10 rounded-full bg-[#2563eb]/10 flex items-center justify-center shrink-0">
+                    <MapPin className="w-4 h-4 text-[#2563eb]" />
                   </div>
                   <div>
-                    <p className="text-[#5f636b] text-[11px] font-medium uppercase tracking-wider">Location</p>
-                    <p className="text-[#1b1c20] text-sm font-medium">Lucknow, India</p>
+                    <p className="text-[#475569] text-[11px] font-medium uppercase tracking-wider">Location</p>
+                    <p className="text-[#0f172a] text-sm font-medium">Lucknow, India</p>
                   </div>
                 </div>
 
-                <p className="text-[#5f636b] text-[11px] font-medium uppercase tracking-wider mb-3">Follow Me</p>
+                <p className="text-[#475569] text-[11px] font-medium uppercase tracking-wider mb-3">Follow Me</p>
                 <div className="flex gap-2.5">
                   <a
                     href={personalInfo.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
-                    className="w-10 h-10 rounded-full bg-white border border-[#1b1c20]/15 flex items-center justify-center text-[#1b1c20] hover:bg-[#4d55ea] hover:text-white hover:border-[#4d55ea] transition-colors"
+                    className="w-10 h-10 rounded-full bg-white border border-[#cbd5e1] flex items-center justify-center text-[#0f172a] hover:bg-[#2563eb] hover:text-white hover:border-[#2563eb] transition-colors"
                   >
                     <Instagram className="w-4 h-4" />
                   </a>
@@ -135,7 +135,7 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="w-10 h-10 rounded-full bg-white border border-[#1b1c20]/15 flex items-center justify-center text-[#1b1c20] hover:bg-[#4d55ea] hover:text-white hover:border-[#4d55ea] transition-colors"
+                    className="w-10 h-10 rounded-full bg-white border border-[#cbd5e1] flex items-center justify-center text-[#0f172a] hover:bg-[#2563eb] hover:text-white hover:border-[#2563eb] transition-colors"
                   >
                     <Linkedin className="w-4 h-4" />
                   </a>
@@ -151,13 +151,13 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
                     animate={{ scale: 1, opacity: 1 }}
                   >
                     <CheckCircle className="w-14 h-14 text-emerald-500 mb-4" />
-                    <h3 className="text-xl font-semibold text-[#1b1c20] mb-2">Message Sent!</h3>
-                    <p className="text-[#5f636b] text-sm">Thank you! I&apos;ll get back to you soon.</p>
+                    <h3 className="text-xl font-semibold text-[#0f172a] mb-2">Message Sent!</h3>
+                    <p className="text-[#475569] text-sm">Thank you! I&apos;ll get back to you soon.</p>
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#5f636b] mb-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569] mb-2">
                         Name
                       </label>
                       <input
@@ -167,12 +167,12 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
                         onChange={handleChange}
                         placeholder="Your full name"
                         required
-                        className="w-full px-4 py-3 rounded-xl bg-[#f3f4f5] border border-[#1b1c20]/10 text-[#1b1c20] placeholder-[#8c9099] focus:bg-white focus:border-[#4d55ea] focus:ring-2 focus:ring-[#4d55ea]/15 outline-none transition-all text-sm"
+                        className="w-full px-4 py-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] text-[#0f172a] placeholder-[#8c9099] focus:bg-white focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/15 outline-none transition-all text-sm"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#5f636b] mb-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569] mb-2">
                         Email
                       </label>
                       <input
@@ -182,12 +182,12 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
                         onChange={handleChange}
                         placeholder="your@email.com"
                         required
-                        className="w-full px-4 py-3 rounded-xl bg-[#f3f4f5] border border-[#1b1c20]/10 text-[#1b1c20] placeholder-[#8c9099] focus:bg-white focus:border-[#4d55ea] focus:ring-2 focus:ring-[#4d55ea]/15 outline-none transition-all text-sm"
+                        className="w-full px-4 py-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] text-[#0f172a] placeholder-[#8c9099] focus:bg-white focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/15 outline-none transition-all text-sm"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#5f636b] mb-2">
+                      <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569] mb-2">
                         Message
                       </label>
                       <textarea
@@ -197,7 +197,7 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
                         placeholder="Share your thoughts, ideas, or just say hello..."
                         required
                         rows={4}
-                        className="w-full px-4 py-3 rounded-xl bg-[#f3f4f5] border border-[#1b1c20]/10 text-[#1b1c20] placeholder-[#8c9099] focus:bg-white focus:border-[#4d55ea] focus:ring-2 focus:ring-[#4d55ea]/15 outline-none transition-all text-sm resize-none"
+                        className="w-full px-4 py-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] text-[#0f172a] placeholder-[#8c9099] focus:bg-white focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/15 outline-none transition-all text-sm resize-none"
                       />
                     </div>
 
@@ -208,7 +208,7 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
                     <motion.button
                       type="submit"
                       disabled={status === 'sending'}
-                      className="w-full py-3.5 rounded-full bg-[#4d55ea] hover:bg-[#363dbd] text-white font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-60 shadow-[0_10px_24px_-8px_rgba(77,85,234,0.5)]"
+                      className="w-full py-3.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-60 shadow-[0_10px_24px_-8px_rgba(37,99,235,0.5)]"
                       whileHover={{ scale: 1.01 }}
                       whileTap={{ scale: 0.98 }}
                     >

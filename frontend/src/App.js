@@ -103,7 +103,7 @@ function App() {
   }, [isLoading]);
 
   return (
-    <div className="App min-h-screen bg-white text-[#1b1c20]">
+    <div className="App min-h-screen bg-white text-[#0f172a]">
       <Router basename="/Nitesh_Portfolio">
         <Routes>
           <Route 

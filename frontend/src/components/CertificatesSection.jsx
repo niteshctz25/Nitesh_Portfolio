@@ -11,8 +11,8 @@ const CertificatesSection = () => {
       title: 'Seminar Certificates',
       description: 'Technical seminars and workshops attended',
       icon: BookOpen,
-      bg: '#eef0ff',
-      color: '#4d55ea',
+      bg: '#eff6ff',
+      color: '#2563eb',
       count: '6',
       path: '/certificates/seminars'
     },
@@ -39,7 +39,7 @@ const CertificatesSection = () => {
   ];
 
   return (
-    <section id="certificates" className="py-24 px-5 sm:px-8 bg-white border-t border-[#1b1c20]/10">
+    <section id="certificates" className="py-24 px-5 sm:px-8 bg-white border-t border-[#e2e8f0]">
       <div className="max-w-7xl mx-auto">
         <motion.div
           className="mb-14"
@@ -49,10 +49,10 @@ const CertificatesSection = () => {
           transition={{ duration: 0.5 }}
         >
           <span className="section-label mb-4">05 — Certificates</span>
-          <h2 className="text-4xl md:text-5xl font-medium tracking-[-0.03em] text-[#1b1c20] mb-3">
+          <h2 className="text-4xl md:text-5xl font-medium tracking-[-0.03em] text-[#0f172a] mb-3">
             Credentials & Learning
           </h2>
-          <p className="text-[#5f636b] text-base max-w-2xl">
+          <p className="text-[#475569] text-base max-w-2xl">
             Verified seminars, internships, and technical training programs.
           </p>
         </motion.div>
@@ -91,14 +91,14 @@ const CertificatesSection = () => {
                   </span>
                 </div>
 
-                <h3 className="text-xl font-medium text-[#1b1c20] tracking-tight mb-2 group-hover:text-[#4d55ea] transition-colors">
+                <h3 className="text-xl font-medium text-[#0f172a] tracking-tight mb-2 group-hover:text-[#2563eb] transition-colors">
                   {category.title}
                 </h3>
-                <p className="text-[#5f636b] text-sm leading-relaxed flex-1 mb-5">
+                <p className="text-[#475569] text-sm leading-relaxed flex-1 mb-5">
                   {category.description}
                 </p>
 
-                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1b1c20] group-hover:text-[#4d55ea] transition-colors">
+                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0f172a] group-hover:text-[#2563eb] transition-colors">
                   View collection
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>

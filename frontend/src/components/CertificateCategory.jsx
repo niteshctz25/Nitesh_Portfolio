@@ -18,12 +18,12 @@ const CertificateCategory = () => {
 
   if (!categoryData) {
     return (
-      <div className="min-h-screen bg-[#f3f4f5] flex items-center justify-center px-4">
+      <div className="min-h-screen bg-[#f8fafc] flex items-center justify-center px-4">
         <div className="text-center">
-          <h2 className="text-2xl font-medium text-[#1b1c20] mb-4">Category not found</h2>
+          <h2 className="text-2xl font-medium text-[#0f172a] mb-4">Category not found</h2>
           <button
             onClick={() => navigate('/')}
-            className="px-6 py-3 rounded-full bg-[#4d55ea] hover:bg-[#363dbd] text-white text-sm font-medium transition-colors"
+            className="px-6 py-3 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-sm font-medium transition-colors"
           >
             Go Home
           </button>
@@ -33,7 +33,7 @@ const CertificateCategory = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#f3f4f5] py-20 px-5 sm:px-8">
+    <div className="min-h-screen bg-[#f8fafc] py-20 px-5 sm:px-8">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: -16 }}
@@ -43,22 +43,22 @@ const CertificateCategory = () => {
         >
           <button
             onClick={() => navigate('/')}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#5f636b] hover:text-[#1b1c20] mb-8 transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#475569] hover:text-[#0f172a] mb-8 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Portfolio
           </button>
 
-          <h1 className="text-4xl md:text-5xl font-medium tracking-[-0.03em] text-[#1b1c20] mb-3">
+          <h1 className="text-4xl md:text-5xl font-medium tracking-[-0.03em] text-[#0f172a] mb-3">
             {categoryData.title}
           </h1>
-          <p className="text-[#5f636b] text-lg mb-7 max-w-2xl">
+          <p className="text-[#475569] text-lg mb-7 max-w-2xl">
             {categoryData.description}
           </p>
 
           <button
             onClick={() => window.open(categoryData.folderUrl, '_blank')}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#4d55ea] hover:bg-[#363dbd] text-white text-sm font-medium transition-colors shadow-[0_10px_24px_-8px_rgba(77,85,234,0.45)]"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-sm font-medium transition-colors shadow-[0_10px_24px_-8px_rgba(37,99,235,0.45)]"
           >
             <FolderOpen className="w-4 h-4" />
             View All in Google Drive
@@ -73,8 +73,8 @@ const CertificateCategory = () => {
 
         {categoryData.certificates.length === 0 && (
           <div className="text-center py-20">
-            <Award className="w-14 h-14 text-[#1b1c20]/25 mx-auto mb-4" />
-            <p className="text-[#5f636b] text-lg">No certificates available yet</p>
+            <Award className="w-14 h-14 text-[#0f172a]/25 mx-auto mb-4" />
+            <p className="text-[#475569] text-lg">No certificates available yet</p>
           </div>
         )}
       </div>

@@ -18,7 +18,7 @@ const Footer = ({ personalInfo }) => {
       name: 'LinkedIn',
       icon: Linkedin,
       url: personalInfo.linkedin,
-      color: 'hover:text-[#7c83f5] hover:border-[#7c83f5]/60'
+      color: 'hover:text-[#60a5fa] hover:border-[#60a5fa]/60'
     },
     {
       name: 'Instagram',
@@ -38,9 +38,9 @@ const Footer = ({ personalInfo }) => {
 
   return (
     <>
-      <footer className="relative bg-[#17181c] text-white overflow-hidden">
+      <footer className="relative bg-[#0f172a] text-white overflow-hidden">
         {/* Smooth curved transition from white canvas into charcoal footer */}
-        <div className="w-full overflow-hidden leading-none bg-[#17181c]">
+        <div className="w-full overflow-hidden leading-none bg-[#0f172a]">
           <svg
             viewBox="0 0 1440 72"
             preserveAspectRatio="none"
@@ -64,7 +64,7 @@ const Footer = ({ personalInfo }) => {
             className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
           >
             <div className="flex items-start sm:items-center gap-4 sm:gap-6">
-              <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-[#4d55ea] flex items-center justify-center shrink-0 text-white text-xl sm:text-2xl font-medium tracking-tight">
+              <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-[#2563eb] flex items-center justify-center shrink-0 text-white text-xl sm:text-2xl font-medium tracking-tight">
                 NS
               </div>
               <h2 className="text-4xl sm:text-6xl md:text-7xl font-medium tracking-[-0.035em] leading-[1.04]">
@@ -84,7 +84,7 @@ const Footer = ({ personalInfo }) => {
               onClick={() => setIsContactOpen(true)}
               whileHover={{ scale: 1.07 }}
               whileTap={{ scale: 0.96 }}
-              className="absolute right-4 sm:right-12 md:right-20 w-32 h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full bg-[#4d55ea] hover:bg-[#363dbd] text-white font-medium text-sm sm:text-base transition-colors shadow-[0_20px_50px_-10px_rgba(77,85,234,0.55)] flex items-center justify-center text-center px-4"
+              className="absolute right-4 sm:right-12 md:right-20 w-32 h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium text-sm sm:text-base transition-colors shadow-[0_20px_50px_-10px_rgba(37,99,235,0.55)] flex items-center justify-center text-center px-4"
             >
               Get in touch
             </motion.button>
@@ -94,7 +94,7 @@ const Footer = ({ personalInfo }) => {
           <div className="flex flex-wrap items-center gap-4 pt-12 pb-16">
             <a
               href={`mailto:${personalInfo.email}`}
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-white/25 text-white hover:bg-[#4d55ea] hover:border-[#4d55ea] transition-colors text-sm font-medium"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-white/25 text-white hover:bg-[#2563eb] hover:border-[#2563eb] transition-colors text-sm font-medium"
             >
               <Mail className="w-4 h-4" />
               {personalInfo.email}
@@ -103,7 +103,7 @@ const Footer = ({ personalInfo }) => {
               href={personalInfo.resumeLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-white/25 text-white hover:bg-white hover:text-[#17181c] hover:border-white transition-colors text-sm font-medium"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-white/25 text-white hover:bg-white hover:text-[#0f172a] hover:border-white transition-colors text-sm font-medium"
             >
               <Download className="w-4 h-4" />
               Download Resume

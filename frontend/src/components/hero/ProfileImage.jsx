@@ -3,28 +3,21 @@ import { motion } from 'framer-motion';
 const ProfileImage = ({ profileImage, name }) => {
   return (
     <motion.div
-      initial={{ scale: 0.9, opacity: 0 }}
+      initial={{ scale: 0.92, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className="mb-8 flex justify-center"
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="relative flex items-center justify-center"
     >
-      <motion.div
-        whileHover={{ scale: 1.04 }}
-        transition={{ type: 'spring', stiffness: 280, damping: 20 }}
-        className="relative"
-      >
-        <div className="w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden ring-4 ring-white shadow-[0_20px_50px_-15px_rgba(27,28,32,0.22)] bg-[#e6e9ed]">
+      {/* Subtle cobalt halo ring */}
+      <div className="relative p-2.5 rounded-full bg-gradient-to-br from-[#2563eb]/25 via-[#0284c7]/15 to-transparent">
+        <div className="w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full overflow-hidden ring-[6px] ring-white shadow-[0_24px_60px_-15px_rgba(15,23,42,0.22)] bg-[#e2e8f0]">
           <img
             src={profileImage}
             alt={name}
             className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
           />
         </div>
-        <span
-          className="absolute bottom-2 right-2 w-5 h-5 rounded-full bg-emerald-500 ring-4 ring-white"
-          title="Available for opportunities"
-        />
-      </motion.div>
+      </div>
     </motion.div>
   );
 };

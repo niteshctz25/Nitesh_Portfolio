@@ -15,7 +15,7 @@ const ScrollProgress = () => {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#4d55ea] origin-left z-50"
+      className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#2563eb] to-[#0284c7] origin-left z-50"
       style={{ scaleX: scrollYProgress }}
       initial={{ opacity: 0 }}
       animate={{ opacity: isVisible ? 1 : 0 }}

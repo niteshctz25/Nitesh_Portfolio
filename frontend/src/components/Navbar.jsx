@@ -22,7 +22,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      setIsScrolled(window.scrollY > 36);
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -66,8 +66,8 @@ const Navbar = () => {
       <motion.nav
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? 'bg-white/90 backdrop-blur-md border-b border-[#1b1c20]/10 shadow-[0_1px_12px_rgba(27,28,32,0.04)]'
-            : 'bg-transparent'
+            ? 'bg-white/90 backdrop-blur-md border-b border-[#e2e8f0] shadow-[0_1px_12px_rgba(15,23,42,0.05)]'
+            : 'bg-white/70 backdrop-blur-sm border-b border-transparent'
         }`}
         initial={{ y: -80 }}
         animate={{ y: 0 }}
@@ -77,11 +77,20 @@ const Navbar = () => {
           <div className="flex items-center justify-between h-16 md:h-20">
             <motion.button
               onClick={handleHomeClick}
-              className="text-base md:text-lg font-medium tracking-tight text-[#1b1c20] hover:text-[#4d55ea] transition-colors flex items-center gap-1.5"
+              className="flex items-center gap-2.5 group"
               whileHover={{ x: 2 }}
             >
-              <span className="text-[#5f636b] font-normal">©</span>
-              <span>Nitesh Singh</span>
+              <span className="w-8 h-8 rounded-lg bg-[#2563eb] text-white text-xs font-bold flex items-center justify-center shadow-sm">
+                NS
+              </span>
+              <span className="text-left leading-tight">
+                <span className="block text-sm md:text-base font-semibold tracking-tight text-[#0f172a] group-hover:text-[#2563eb] transition-colors">
+                  Nitesh Singh
+                </span>
+                <span className="hidden sm:block text-[10px] font-mono-tech uppercase tracking-wider text-[#64748b]">
+                  QA &amp; AI Automation
+                </span>
+              </span>
             </motion.button>
 
             <div className="hidden md:flex items-center gap-7">
@@ -89,15 +98,15 @@ const Navbar = () => {
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className="group relative text-sm font-medium text-[#1b1c20]/80 hover:text-[#1b1c20] transition-colors py-1"
+                  className="group relative text-sm font-medium text-[#334155] hover:text-[#2563eb] transition-colors py-1"
                 >
                   {item.name}
-                  <span className="absolute left-1/2 -bottom-1 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#4d55ea] scale-0 group-hover:scale-100 transition-transform duration-200" />
+                  <span className="absolute left-1/2 -bottom-1 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#2563eb] scale-0 group-hover:scale-100 transition-transform duration-200" />
                 </button>
               ))}
               <motion.button
                 onClick={() => setIsContactOpen(true)}
-                className="px-5 py-2.5 rounded-full bg-[#1b1c20] text-white hover:bg-[#4d55ea] transition-colors duration-250 text-sm font-medium"
+                className="px-5 py-2.5 rounded-full bg-[#0f172a] text-white hover:bg-[#2563eb] transition-colors duration-250 text-sm font-medium"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
               >
@@ -108,12 +117,12 @@ const Navbar = () => {
             <div className="flex items-center gap-2 md:hidden">
               <button
                 onClick={() => setIsContactOpen(true)}
-                className="px-3.5 py-1.5 rounded-full bg-[#1b1c20] text-white text-xs font-medium"
+                className="px-3.5 py-1.5 rounded-full bg-[#2563eb] text-white text-xs font-medium"
               >
                 Contact
               </button>
               <button
-                className="text-[#1b1c20] p-2 rounded-full hover:bg-[#1b1c20]/5"
+                className="text-[#0f172a] p-2 rounded-full hover:bg-[#0f172a]/5"
                 onClick={toggleMobileMenu}
                 aria-label="Toggle menu"
               >
@@ -126,27 +135,27 @@ const Navbar = () => {
 
       {isMobileMenuOpen && (
         <motion.div
-          className="fixed inset-0 z-30 md:hidden bg-[#17181c] text-white"
+          className="fixed inset-0 z-30 md:hidden bg-[#0f172a] text-white"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
           <div className="flex flex-col items-start justify-center h-full px-10 space-y-6">
-            <span className="text-xs uppercase tracking-widest text-[#92959c] pb-2 border-b border-white/15 w-full">
+            <span className="font-mono-tech text-xs uppercase tracking-widest text-[#94a3b8] pb-2 border-b border-white/15 w-full">
               Navigation
             </span>
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="text-3xl font-medium tracking-tight text-white hover:text-[#7c83f5] transition-colors"
+                className="text-3xl font-semibold tracking-tight text-white hover:text-[#60a5fa] transition-colors"
               >
                 {item.name}
               </button>
             ))}
             <button
               onClick={() => { setIsMobileMenuOpen(false); setIsContactOpen(true); }}
-              className="mt-4 px-7 py-3 rounded-full bg-[#4d55ea] text-white text-base font-medium"
+              className="mt-4 px-7 py-3 rounded-full bg-[#2563eb] text-white text-base font-medium"
             >
               Get in touch
             </button>

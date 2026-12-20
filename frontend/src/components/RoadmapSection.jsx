@@ -11,7 +11,7 @@ const RoadmapSection = ({ roadmapEvents }) => {
   };
 
   return (
-    <section id="roadmap" className="py-24 px-5 sm:px-8 bg-[#f3f4f5] border-t border-[#1b1c20]/10 relative overflow-hidden">
+    <section id="roadmap" className="py-24 px-5 sm:px-8 bg-[#f8fafc] border-t border-[#e2e8f0] relative overflow-hidden">
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.div
           className="mb-16"
@@ -21,14 +21,14 @@ const RoadmapSection = ({ roadmapEvents }) => {
           transition={{ duration: 0.5 }}
         >
           <span className="section-label mb-4">04 — Journey</span>
-          <h2 className="text-4xl md:text-5xl font-medium tracking-[-0.03em] text-[#1b1c20]">
+          <h2 className="text-4xl md:text-5xl font-medium tracking-[-0.03em] text-[#0f172a]">
             Experience Roadmap
           </h2>
         </motion.div>
 
         <div className="relative">
           {/* Hairline Vertical Timeline */}
-          <div className="absolute left-5 md:left-1/2 top-0 bottom-0 w-px bg-[#1b1c20]/15 transform md:-translate-x-1/2" />
+          <div className="absolute left-5 md:left-1/2 top-0 bottom-0 w-px bg-[#cbd5e1] transform md:-translate-x-1/2" />
 
           <div className="space-y-10">
             {roadmapEvents.map((event, index) => {
@@ -54,18 +54,18 @@ const RoadmapSection = ({ roadmapEvents }) => {
                     >
                       <div className="flex items-center gap-3 mb-3">
                         {Icon && (
-                          <div className="w-9 h-9 rounded-xl bg-[#4d55ea]/10 flex items-center justify-center shrink-0">
-                            <Icon className="w-4 h-4 text-[#4d55ea]" />
+                          <div className="w-9 h-9 rounded-xl bg-[#2563eb]/10 flex items-center justify-center shrink-0">
+                            <Icon className="w-4 h-4 text-[#2563eb]" />
                           </div>
                         )}
-                        <span className="text-sm font-semibold text-[#4d55ea] tabular-nums tracking-wide">
+                        <span className="text-sm font-semibold text-[#2563eb] tabular-nums tracking-wide">
                           {event.year}
                         </span>
                       </div>
-                      <h3 className="text-xl font-medium text-[#1b1c20] tracking-tight mb-2">
+                      <h3 className="text-xl font-medium text-[#0f172a] tracking-tight mb-2">
                         {event.title}
                       </h3>
-                      <p className="text-[#5f636b] text-sm leading-relaxed">
+                      <p className="text-[#475569] text-sm leading-relaxed">
                         {event.description}
                       </p>
                     </motion.div>
@@ -74,7 +74,7 @@ const RoadmapSection = ({ roadmapEvents }) => {
                   {/* Timeline Dot */}
                   <div className="absolute left-5 md:left-1/2 transform -translate-x-1/2 flex items-center justify-center">
                     <motion.div
-                      className="w-3.5 h-3.5 rounded-full bg-[#4d55ea] ring-4 ring-[#f3f4f5] z-10"
+                      className="w-3.5 h-3.5 rounded-full bg-[#2563eb] ring-4 ring-[#f8fafc] z-10"
                       initial={{ scale: 0 }}
                       whileInView={{ scale: 1 }}
                       viewport={{ once: true }}
