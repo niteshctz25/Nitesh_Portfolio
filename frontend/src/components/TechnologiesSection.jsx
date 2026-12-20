@@ -127,7 +127,7 @@ const TechnologiesSection = ({ technologies }) => {
   };
 
   return (
-    <section id="technologies" className="py-20 px-5 sm:px-8 bg-gradient-to-b from-white via-[#f8fafc] to-white border-t border-[#e2e8f0]">
+    <section id="technologies" className="py-16 md:py-20 px-5 sm:px-8 bg-gradient-to-b from-white via-[#f8fafc] to-white border-t border-[#e2e8f0]">
       <div className="max-w-7xl mx-auto">
         <motion.div
           className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10"

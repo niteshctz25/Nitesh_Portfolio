@@ -3,20 +3,20 @@ import { motion } from 'framer-motion';
 const HighlightCard = ({ icon: Icon, text, color, index }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.08 }}
-      whileHover={{ y: -3 }}
-      className="editorial-card p-5 cursor-default"
+      transition={{ delay: index * 0.05 }}
+      whileHover={{ y: -2 }}
+      className="editorial-card px-4 py-3.5 flex items-center gap-3 cursor-default"
     >
       <div
-        className="w-10 h-10 rounded-xl mb-3 flex items-center justify-center"
+        className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
         style={{ backgroundColor: `${color}14` }}
       >
-        <Icon className="w-5 h-5" style={{ color }} />
+        <Icon className="w-4 h-4" style={{ color }} />
       </div>
-      <p className="text-sm font-medium text-[#0f172a]">
+      <p className="text-xs sm:text-[13px] font-semibold text-[#0f172a] leading-snug">
         {text}
       </p>
     </motion.div>

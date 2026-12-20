@@ -50,22 +50,22 @@ const ProjectsSection = ({ projects }) => {
   return (
     <section
       id="projects"
-      className="py-24 px-5 sm:px-8 border-t border-[#e2e8f0]"
+      className="py-16 md:py-20 px-5 sm:px-8 border-t border-[#e2e8f0]"
       style={{
         background: 'linear-gradient(180deg, #f1f5f9 0%, #f8fafc 55%, #eff6ff 100%)'
       }}
     >
       <div className="max-w-7xl mx-auto">
         <motion.div
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10"
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
           <div>
-            <span className="section-label mb-4">02 — Selected Work</span>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-[-0.03em] text-[#0f172a]">
+            <span className="section-label mb-3">02 — Selected Work</span>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-[-0.03em] text-[#0f172a]">
               Projects
             </h2>
           </div>
@@ -74,7 +74,7 @@ const ProjectsSection = ({ projects }) => {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 gap-5">
           {projects.map((project, index) => {
             const theme = cardThemes[index % cardThemes.length];
 
@@ -85,12 +85,12 @@ const ProjectsSection = ({ projects }) => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: index * 0.06 }}
-                whileHover={{ y: -5 }}
+                whileHover={{ y: -4 }}
                 style={{
                   background: theme.gradient,
                   borderColor: theme.border
                 }}
-                className="p-7 md:p-8 rounded-2xl border shadow-[0_6px_20px_-8px_rgba(15,23,42,0.08)] hover:shadow-[0_22px_44px_-16px_rgba(15,23,42,0.16)] transition-all duration-300 flex flex-col h-full group"
+                className="p-5 md:p-6 rounded-2xl border shadow-[0_4px_16px_-8px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_36px_-14px_rgba(15,23,42,0.16)] transition-all duration-300 flex flex-col h-full group"
               >
                 <div className="flex items-start justify-between gap-4 mb-4">
                   <div>
