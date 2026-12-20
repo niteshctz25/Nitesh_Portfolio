@@ -1,13 +1,31 @@
 import { motion } from 'framer-motion';
-import { useState, useCallback } from 'react';
-import { Briefcase, Clock, Sparkles, MapPin, ArrowDown, CheckCircle2, Cpu } from 'lucide-react';
+import { useState, useEffect, useCallback } from 'react';
+import { Briefcase, Clock, Zap, MapPin, ArrowDown, CheckCircle2, Cpu } from 'lucide-react';
 import AnimatedBackground from './hero/AnimatedBackground';
 import ProfileImage from './hero/ProfileImage';
 import ContactModal from './ContactModal';
 
 const HeroSection = ({ personalInfo }) => {
+  const [text, setText] = useState('');
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const fullText = `Hi, I'm ${personalInfo.name}`;
+
+  useEffect(() => {
+    let index = 0;
+    let timeout;
+
+    const typeText = () => {
+      if (index < fullText.length) {
+        setText(fullText.slice(0, index + 1));
+        index++;
+        timeout = setTimeout(typeText, 65);
+      }
+    };
+
+    typeText();
+    return () => clearTimeout(timeout);
+  }, [fullText]);
 
   const handleMouseMove = useCallback((e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -28,7 +46,7 @@ const HeroSection = ({ personalInfo }) => {
   const chips = [
     { icon: Clock, text: `${personalInfo.experience} Experience` },
     { icon: Briefcase, text: 'QA-1 @ CData' },
-    { icon: Sparkles, text: 'AI Automation' },
+    { icon: Zap, text: 'Driver Testing' },
     { icon: MapPin, text: 'Lucknow, India' }
   ];
 
@@ -49,20 +67,25 @@ const HeroSection = ({ personalInfo }) => {
               transition={{ duration: 0.45 }}
               className="font-mono-tech text-xs font-medium uppercase tracking-[0.12em] text-[#0284c7] mb-4"
             >
-              QA &amp; AI Automation Engineer
+              {personalInfo.role}
             </motion.p>
 
             <motion.h1
-              className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-[-0.04em] leading-[1.03] text-[#0f172a] mb-4"
+              className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.035em] leading-[1.08] text-[#0f172a] mb-4 min-h-[1.2em]"
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1, duration: 0.5 }}
             >
-              {personalInfo.name}
+              {text}
+              <motion.span
+                className="inline-block w-[3px] h-[0.9em] bg-[#2563eb] ml-1.5 align-middle"
+                animate={{ opacity: [1, 0, 1] }}
+                transition={{ duration: 0.8, repeat: Infinity }}
+              />
             </motion.h1>
 
             <motion.p
-              className="text-xl sm:text-2xl font-medium text-[#334155] mb-5 tracking-tight"
+              className="text-lg sm:text-xl font-medium text-[#334155] mb-5 tracking-tight"
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.45 }}
@@ -86,13 +109,13 @@ const HeroSection = ({ personalInfo }) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.36, duration: 0.45 }}
             >
-              {chips.map(({ icon: Icon, text }) => (
+              {chips.map(({ icon: Icon, text: chipText }) => (
                 <span
-                  key={text}
+                  key={chipText}
                   className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-[#e2e8f0] text-[#0f172a] text-xs font-medium shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
                 >
                   <Icon className="w-3.5 h-3.5 text-[#2563eb]" />
-                  {text}
+                  {chipText}
                 </span>
               ))}
             </motion.div>

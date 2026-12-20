@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Instagram, Download, Mail, ArrowDownLeft } from 'lucide-react';
+import { Heart, Github, Linkedin, Instagram, Download, Mail, ArrowDownLeft } from 'lucide-react';
 import SocialLink from './footer/SocialLink';
 import ContactModal from './ContactModal';
 
@@ -34,12 +34,13 @@ const Footer = ({ personalInfo }) => {
     }
   ];
 
+  const quickLinks = ['About', 'Projects', 'Technologies', 'Roadmap', 'Certificates'];
   const currentYear = new Date().getFullYear();
 
   return (
     <>
       <footer className="relative bg-[#0f172a] text-white overflow-hidden">
-        {/* Smooth curved transition from white canvas into charcoal footer */}
+        {/* Smooth curved transition from white canvas into slate-navy footer */}
         <div className="w-full overflow-hidden leading-none bg-[#0f172a]">
           <svg
             viewBox="0 0 1440 72"
@@ -67,11 +68,17 @@ const Footer = ({ personalInfo }) => {
               <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-[#2563eb] flex items-center justify-center shrink-0 text-white text-xl sm:text-2xl font-medium tracking-tight">
                 NS
               </div>
-              <h2 className="text-4xl sm:text-6xl md:text-7xl font-medium tracking-[-0.035em] leading-[1.04]">
-                Let&apos;s work
-                <br />
-                together
-              </h2>
+              <div>
+                <h2 className="text-4xl sm:text-6xl md:text-7xl font-medium tracking-[-0.035em] leading-[1.04]">
+                  Let&apos;s work
+                  <br />
+                  together
+                </h2>
+                <div className="flex items-center gap-2 text-white/70 text-sm mt-4">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  Available for opportunities
+                </div>
+              </div>
             </div>
             <ArrowDownLeft className="hidden md:block w-8 h-8 text-white/60 mb-3" />
           </motion.div>
@@ -90,43 +97,67 @@ const Footer = ({ personalInfo }) => {
             </motion.button>
           </div>
 
-          {/* Ghost pill action buttons */}
-          <div className="flex flex-wrap items-center gap-4 pt-12 pb-16">
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-white/25 text-white hover:bg-[#2563eb] hover:border-[#2563eb] transition-colors text-sm font-medium"
-            >
-              <Mail className="w-4 h-4" />
-              {personalInfo.email}
-            </a>
-            <a
-              href={personalInfo.resumeLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-white/25 text-white hover:bg-white hover:text-[#0f172a] hover:border-white transition-colors text-sm font-medium"
-            >
-              <Download className="w-4 h-4" />
-              Download Resume
-            </a>
+          {/* Ghost pill action buttons + Quick Links */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 pt-12 pb-14">
+            <div className="flex flex-wrap items-center gap-4">
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-white/25 text-white hover:bg-[#2563eb] hover:border-[#2563eb] transition-colors text-sm font-medium"
+              >
+                <Mail className="w-4 h-4" />
+                {personalInfo.email}
+              </a>
+              <a
+                href={personalInfo.resumeLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-white/25 text-white hover:bg-white hover:text-[#0f172a] hover:border-white transition-colors text-sm font-medium"
+              >
+                <Download className="w-4 h-4" />
+                Download Resume
+              </a>
+            </div>
+
+            <div>
+              <p className="text-[#94a3b8] uppercase tracking-wider text-xs mb-3 md:text-right">
+                Quick Links
+              </p>
+              <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                {quickLinks.map((link) => (
+                  <a
+                    key={link}
+                    href={`#${link.toLowerCase()}`}
+                    className="text-white/75 hover:text-[#60a5fa] transition-colors"
+                  >
+                    {link}
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Bottom baseline metadata */}
           <div className="pt-8 border-t border-white/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="flex flex-wrap gap-8 text-xs">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-xs">
               <div>
-                <p className="text-[#92959c] uppercase tracking-wider mb-1">Edition</p>
+                <p className="text-[#94a3b8] uppercase tracking-wider mb-1">Edition</p>
                 <p className="text-white/90 font-medium">
                   © {currentYear} {personalInfo.name}. All rights reserved.
                 </p>
               </div>
               <div>
-                <p className="text-[#92959c] uppercase tracking-wider mb-1">Location</p>
+                <p className="text-[#94a3b8] uppercase tracking-wider mb-1">Location</p>
                 <p className="text-white/90 font-medium">Lucknow, India</p>
+              </div>
+              <div className="flex items-center gap-1.5 text-white/75 pt-3 md:pt-4">
+                <span>Built with</span>
+                <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
+                <span>and React</span>
               </div>
             </div>
 
             <div>
-              <p className="text-[#92959c] uppercase tracking-wider text-xs mb-2 md:text-right">
+              <p className="text-[#94a3b8] uppercase tracking-wider text-xs mb-2 md:text-right">
                 Socials
               </p>
               <div className="flex items-center gap-2.5">

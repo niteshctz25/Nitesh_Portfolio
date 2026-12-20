@@ -15,7 +15,7 @@ const Navbar = () => {
   const navItems = [
     { name: 'About', id: 'about' },
     { name: 'Projects', id: 'projects' },
-    { name: 'Skills', id: 'technologies' },
+    { name: 'Technologies', id: 'technologies' },
     { name: 'Roadmap', id: 'roadmap' },
     { name: 'Certificates', id: 'certificates' }
   ];
