@@ -2,6 +2,15 @@
 
 export const mockProjects = [
   {
+    id: 5,
+    name: "cdata-qa-mcp",
+    description: "Unified QA automation hub for CData drivers combining Claude Code skills, a Java query-generation and static-testing web UI, Maven test-failure automation, and an MCP server backed by Neon PostgreSQL.",
+    techStack: ["Java", "Python", "MCP", "PostgreSQL", "PowerShell"],
+    github: "https://github.com/niteshctz25/cdata-qa-mcp",
+    stars: 0,
+    language: "Java"
+  },
+  {
     id: 1,
     name: "Driver_Feature",
     description: "Check for null values, duplicate records, status of objects with row counts, and duplicate columns checker for data validation.",
