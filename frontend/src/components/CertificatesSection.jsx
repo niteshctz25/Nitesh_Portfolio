@@ -11,9 +11,10 @@ const CertificatesSection = () => {
       title: 'Seminar Certificates',
       description: 'Technical seminars and workshops attended',
       icon: BookOpen,
-      bg: '#eff6ff',
-      color: '#2563eb',
-      count: '6',
+      gradient: 'linear-gradient(145deg, #eff6ff 0%, #ffffff 78%)',
+      border: '#bfdbfe',
+      color: '#1d4ed8',
+      count: '06',
       path: '/certificates/seminars'
     },
     {
@@ -21,9 +22,10 @@ const CertificatesSection = () => {
       title: 'Internship Certificates',
       description: 'Professional internship completion certificates',
       icon: Briefcase,
-      bg: '#f5f3ff',
-      color: '#7c3aed',
-      count: '6',
+      gradient: 'linear-gradient(145deg, #f5f3ff 0%, #ffffff 78%)',
+      border: '#ddd6fe',
+      color: '#6d28d9',
+      count: '06',
       path: '/certificates/internships'
     },
     {
@@ -31,33 +33,36 @@ const CertificatesSection = () => {
       title: 'Courses & Training',
       description: 'Online courses and training programs',
       icon: Award,
-      bg: '#ecfdf5',
-      color: '#059669',
+      gradient: 'linear-gradient(145deg, #ecfdf5 0%, #ffffff 78%)',
+      border: '#a7f3d0',
+      color: '#047857',
       count: '10',
       path: '/certificates/courses'
     }
   ];
 
   return (
-    <section id="certificates" className="py-24 px-5 sm:px-8 bg-white border-t border-[#e2e8f0]">
+    <section id="certificates" className="py-16 md:py-20 px-5 sm:px-8 bg-white border-t border-[#e2e8f0]">
       <div className="max-w-7xl mx-auto">
         <motion.div
-          className="mb-14"
-          initial={{ opacity: 0, y: 18 }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10"
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.45 }}
         >
-          <span className="section-label mb-4">05 — Certificates</span>
-          <h2 className="text-4xl md:text-5xl font-medium tracking-[-0.03em] text-[#0f172a] mb-3">
-            Credentials & Learning
-          </h2>
-          <p className="text-[#475569] text-base max-w-2xl">
+          <div>
+            <span className="section-label mb-3">05 — Certificates</span>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-[-0.03em] text-[#0f172a]">
+              Credentials &amp; Learning
+            </h2>
+          </div>
+          <p className="text-[#475569] text-sm md:text-base max-w-md">
             Verified seminars, internships, and technical training programs.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-3 gap-5">
           {categories.map((category, index) => {
             const Icon = category.icon;
 
@@ -66,24 +71,28 @@ const CertificatesSection = () => {
                 key={category.id}
                 type="button"
                 onClick={() => navigate(category.path)}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
-                whileHover={{ y: -4 }}
-                className="editorial-card p-7 text-left flex flex-col h-full group w-full"
+                transition={{ duration: 0.4, delay: index * 0.06 }}
+                whileHover={{ y: -3 }}
+                style={{
+                  background: category.gradient,
+                  borderColor: category.border
+                }}
+                className="p-5 md:p-6 rounded-2xl border text-left flex flex-col h-full group w-full shadow-[0_3px_12px_-6px_rgba(15,23,42,0.08)] hover:shadow-[0_16px_32px_-14px_rgba(15,23,42,0.16)] transition-all duration-250"
               >
-                <div className="flex items-center justify-between mb-6 w-full">
+                <div className="flex items-center justify-between gap-3 mb-4 w-full">
                   <div
-                    className="w-12 h-12 rounded-2xl flex items-center justify-center"
-                    style={{ backgroundColor: category.bg }}
+                    className="w-10 h-10 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-sm"
+                    style={{ border: `1px solid ${category.border}` }}
                   >
                     <Icon className="w-5 h-5" style={{ color: category.color }} />
                   </div>
                   <span
-                    className="text-xs font-semibold px-3 py-1 rounded-full tabular-nums"
+                    className="font-mono-tech text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/90 tabular-nums"
                     style={{
-                      backgroundColor: category.bg,
+                      border: `1px solid ${category.border}`,
                       color: category.color
                     }}
                   >
@@ -91,17 +100,17 @@ const CertificatesSection = () => {
                   </span>
                 </div>
 
-                <h3 className="text-xl font-medium text-[#0f172a] tracking-tight mb-2 group-hover:text-[#2563eb] transition-colors">
+                <h3 className="text-lg font-bold text-[#0f172a] tracking-tight mb-1.5 group-hover:text-[#2563eb] transition-colors">
                   {category.title}
                 </h3>
-                <p className="text-[#475569] text-sm leading-relaxed flex-1 mb-5">
+                <p className="text-[#475569] text-[13px] leading-relaxed flex-1 mb-4">
                   {category.description}
                 </p>
 
-                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0f172a] group-hover:text-[#2563eb] transition-colors">
-                  View collection
+                <div className="pt-3 border-t border-[#0f172a]/10 w-full flex items-center justify-between text-xs font-semibold" style={{ color: category.color }}>
+                  <span>View collection</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
+                </div>
               </motion.button>
             );
           })}

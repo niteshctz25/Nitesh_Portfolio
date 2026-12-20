@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Heart, Github, Linkedin, Instagram, Download, Mail, ArrowDownLeft } from 'lucide-react';
+import { Heart, Github, Linkedin, Instagram, Download, Mail, ArrowUpRight } from 'lucide-react';
 import SocialLink from './footer/SocialLink';
 import ContactModal from './ContactModal';
 
@@ -43,66 +43,60 @@ const Footer = ({ personalInfo }) => {
         {/* Smooth curved transition from white canvas into slate-navy footer */}
         <div className="w-full overflow-hidden leading-none bg-[#0f172a]">
           <svg
-            viewBox="0 0 1440 72"
+            viewBox="0 0 1440 56"
             preserveAspectRatio="none"
-            className="w-full h-10 sm:h-14 md:h-16 block"
+            className="w-full h-8 sm:h-10 md:h-12 block"
             aria-hidden="true"
           >
             <path
-              d="M0,0 L1440,0 L1440,12 Q720,96 0,12 Z"
+              d="M0,0 L1440,0 L1440,10 Q720,76 0,10 Z"
               fill="#ffffff"
             />
           </svg>
         </div>
 
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-14 md:pt-20 pb-10">
-          {/* Headline with monogram badge */}
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-10 md:pt-12 pb-8">
+          {/* Compact top row: monogram + headline + aligned CTA button */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
+            transition={{ duration: 0.45 }}
+            className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-8 border-b border-white/15"
           >
-            <div className="flex items-start sm:items-center gap-4 sm:gap-6">
-              <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-[#2563eb] flex items-center justify-center shrink-0 text-white text-xl sm:text-2xl font-medium tracking-tight">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#2563eb] flex items-center justify-center shrink-0 text-white text-lg sm:text-xl font-bold tracking-tight shadow-[0_10px_28px_-6px_rgba(37,99,235,0.55)]">
                 NS
               </div>
               <div>
-                <h2 className="text-4xl sm:text-6xl md:text-7xl font-medium tracking-[-0.035em] leading-[1.04]">
-                  Let&apos;s work
-                  <br />
-                  together
+                <h2 className="text-3xl sm:text-4xl md:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.08]">
+                  Let&apos;s work together
                 </h2>
-                <div className="flex items-center gap-2 text-white/70 text-sm mt-4">
+                <div className="flex items-center gap-2 text-white/70 text-xs sm:text-sm mt-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   Available for opportunities
                 </div>
               </div>
             </div>
-            <ArrowDownLeft className="hidden md:block w-8 h-8 text-white/60 mb-3" />
-          </motion.div>
 
-          {/* Horizontal rule with overlapping circular Get in Touch CTA */}
-          <div className="relative flex items-center my-10">
-            <div className="w-full h-px bg-white/15" />
             <motion.button
               type="button"
               onClick={() => setIsContactOpen(true)}
-              whileHover={{ scale: 1.07 }}
+              whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
-              className="absolute right-4 sm:right-12 md:right-20 w-32 h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-medium text-sm sm:text-base transition-colors shadow-[0_20px_50px_-10px_rgba(37,99,235,0.55)] flex items-center justify-center text-center px-4"
+              className="self-start sm:self-center inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-semibold text-sm transition-colors shadow-[0_14px_32px_-8px_rgba(37,99,235,0.55)] shrink-0"
             >
               Get in touch
+              <ArrowUpRight className="w-4 h-4" />
             </motion.button>
-          </div>
+          </motion.div>
 
-          {/* Ghost pill action buttons + Quick Links */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 pt-12 pb-14">
-            <div className="flex flex-wrap items-center gap-4">
+          {/* Middle row: action pills + Quick Links cleanly aligned */}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 py-7 border-b border-white/15">
+            <div className="flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-white/25 text-white hover:bg-[#2563eb] hover:border-[#2563eb] transition-colors text-sm font-medium"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 text-white hover:bg-[#2563eb] hover:border-[#2563eb] transition-colors text-xs sm:text-sm font-medium"
               >
                 <Mail className="w-4 h-4" />
                 {personalInfo.email}
@@ -111,60 +105,49 @@ const Footer = ({ personalInfo }) => {
                 href={personalInfo.resumeLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-white/25 text-white hover:bg-white hover:text-[#0f172a] hover:border-white transition-colors text-sm font-medium"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 text-white hover:bg-white hover:text-[#0f172a] hover:border-white transition-colors text-xs sm:text-sm font-medium"
               >
                 <Download className="w-4 h-4" />
                 Download Resume
               </a>
             </div>
 
-            <div>
-              <p className="text-[#94a3b8] uppercase tracking-wider text-xs mb-3 md:text-right">
-                Quick Links
-              </p>
-              <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                {quickLinks.map((link) => (
-                  <a
-                    key={link}
-                    href={`#${link.toLowerCase()}`}
-                    className="text-white/75 hover:text-[#60a5fa] transition-colors"
-                  >
-                    {link}
-                  </a>
-                ))}
-              </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+              <span className="font-mono-tech text-[11px] text-[#94a3b8] uppercase tracking-wider mr-1">
+                Links
+              </span>
+              {quickLinks.map((link) => (
+                <a
+                  key={link}
+                  href={`#${link.toLowerCase()}`}
+                  className="text-white/75 hover:text-[#60a5fa] transition-colors font-medium"
+                >
+                  {link}
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Bottom baseline metadata */}
-          <div className="pt-8 border-t border-white/15 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
-            <div className="flex flex-wrap items-end gap-x-8 gap-y-3 text-xs">
-              <div>
-                <p className="text-[#94a3b8] uppercase tracking-wider mb-1">Edition</p>
-                <p className="text-white/90 font-medium">
-                  © {currentYear} {personalInfo.name}. All rights reserved.
-                </p>
-              </div>
-              <div>
-                <p className="text-[#94a3b8] uppercase tracking-wider mb-1">Location</p>
-                <p className="text-white/90 font-medium">Lucknow, India</p>
-              </div>
-              <div className="flex items-center gap-1.5 text-white/75 leading-normal">
+          {/* Bottom metadata baseline */}
+          <div className="pt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-white/75">
+              <p className="font-medium text-white/90">
+                © {currentYear} {personalInfo.name}. All rights reserved.
+              </p>
+              <span className="hidden sm:inline text-white/25">•</span>
+              <p>Lucknow, India</p>
+              <span className="hidden sm:inline text-white/25">•</span>
+              <div className="inline-flex items-center gap-1.5">
                 <span>Built with</span>
                 <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
                 <span>and React</span>
               </div>
             </div>
 
-            <div>
-              <p className="text-[#94a3b8] uppercase tracking-wider text-xs mb-2 md:text-right">
-                Socials
-              </p>
-              <div className="flex items-center gap-2.5">
-                {socialLinks.map((social) => (
-                  <SocialLink key={social.name} social={social} />
-                ))}
-              </div>
+            <div className="flex items-center gap-2">
+              {socialLinks.map((social) => (
+                <SocialLink key={social.name} social={social} />
+              ))}
             </div>
           </div>
         </div>

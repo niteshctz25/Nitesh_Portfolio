@@ -1,9 +1,0 @@
-{
-  "installCommand": "npm --prefix frontend install --legacy-peer-deps",
-  "buildCommand": "PUBLIC_URL=/ npm --prefix frontend run build",
-  "outputDirectory": "frontend/build",
-  "framework": null,
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
-}
