@@ -101,7 +101,9 @@ class PortfolioService:
                 {"name": "Manual Testing", "category": "Testing"},
                 {"name": "Driver & Connector Testing", "category": "Testing"},
                 {"name": "AI Agents", "category": "AI/LLM"},
-                {"name": "Test Automation", "category": "AI/LLM"}
+                {"name": "Test Automation", "category": "AI/LLM"},
+                {"name": "Vercel", "category": "Cloud & DB"},
+                {"name": "Neon PostgreSQL", "category": "Cloud & DB"}
             ]
         }
     

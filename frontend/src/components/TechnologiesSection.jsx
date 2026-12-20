@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
-import { Code, Database, Lock, TestTube, Brain, Globe } from 'lucide-react';
-import CategoryCard from './technologies/CategoryCard';
+import { Code, Database, Lock, TestTube, Brain, Globe, Cloud } from 'lucide-react';
 
 const TechnologiesSection = ({ technologies }) => {
   const categories = [...new Set(technologies.map(tech => tech.category))];
@@ -11,7 +10,8 @@ const TechnologiesSection = ({ technologies }) => {
     'Backend/APIs': Database,
     'Auth': Lock,
     'Testing': TestTube,
-    'AI/LLM': Brain
+    'AI/LLM': Brain,
+    'Cloud & DB': Cloud
   };
 
   const categoryColors = {
@@ -20,14 +20,15 @@ const TechnologiesSection = ({ technologies }) => {
     'Backend/APIs': { bg: 'bg-purple-500/10', border: 'border-purple-500/30', text: 'text-purple-400' },
     'Auth': { bg: 'bg-orange-500/10', border: 'border-orange-500/30', text: 'text-orange-400' },
     'Testing': { bg: 'bg-pink-500/10', border: 'border-pink-500/30', text: 'text-pink-400' },
-    'AI/LLM': { bg: 'bg-cyan-500/10', border: 'border-cyan-500/30', text: 'text-cyan-400' }
+    'AI/LLM': { bg: 'bg-cyan-500/10', border: 'border-cyan-500/30', text: 'text-cyan-400' },
+    'Cloud & DB': { bg: 'bg-emerald-500/10', border: 'border-emerald-500/30', text: 'text-emerald-400' }
   };
 
   const statsData = [
     { label: 'Languages', count: technologies.filter(t => t.category === 'Languages').length },
     { label: 'Technologies', count: technologies.length },
     { label: 'Specialties', count: categories.length },
-    { label: 'Years Exp.', count: '2+' }
+    { label: 'Years Exp.', count: '3+' }
   ];
 
   return (
@@ -47,21 +48,31 @@ const TechnologiesSection = ({ technologies }) => {
           </p>
         </motion.div>
 
-        <div className="space-y-8">
-          {categories.map((category, categoryIndex) => {
-            const categoryTechs = technologies.filter(tech => tech.category === category);
-            const Icon = categoryIcons[category] || Code;
-            const colors = categoryColors[category] || categoryColors['Languages'];
-            
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          {technologies.map((tech, index) => {
+            const Icon = categoryIcons[tech.category] || Code;
+            const colors = categoryColors[tech.category] || categoryColors['Languages'];
+
             return (
-              <CategoryCard
-                key={category}
-                category={category}
-                categoryTechs={categoryTechs}
-                Icon={Icon}
-                colors={colors}
-                categoryIndex={categoryIndex}
-              />
+              <motion.div
+                key={tech.name}
+                initial={{ opacity: 0, scale: 0.85 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: index * 0.04 }}
+                whileHover={{ scale: 1.05, y: -3 }}
+                className={`aspect-square p-4 rounded-xl bg-gray-800 border ${colors.border} hover:bg-gray-800/80 flex flex-col items-center justify-center gap-3 text-center cursor-default transition-all duration-200 hover:shadow-lg`}
+              >
+                <div className={`p-3 rounded-lg ${colors.bg} border ${colors.border}`}>
+                  <Icon className={`w-6 h-6 ${colors.text}`} />
+                </div>
+                <span className="text-white font-semibold text-sm leading-snug break-words">
+                  {tech.name}
+                </span>
+                <span className={`text-[11px] uppercase tracking-wider ${colors.text}`}>
+                  {tech.category}
+                </span>
+              </motion.div>
             );
           })}
         </div>
