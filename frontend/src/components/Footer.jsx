@@ -137,8 +137,8 @@ const Footer = ({ personalInfo }) => {
           </div>
 
           {/* Bottom baseline metadata */}
-          <div className="pt-8 border-t border-white/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-xs">
+          <div className="pt-8 border-t border-white/15 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+            <div className="flex flex-wrap items-end gap-x-8 gap-y-3 text-xs">
               <div>
                 <p className="text-[#94a3b8] uppercase tracking-wider mb-1">Edition</p>
                 <p className="text-white/90 font-medium">
@@ -149,7 +149,7 @@ const Footer = ({ personalInfo }) => {
                 <p className="text-[#94a3b8] uppercase tracking-wider mb-1">Location</p>
                 <p className="text-white/90 font-medium">Lucknow, India</p>
               </div>
-              <div className="flex items-center gap-1.5 text-white/75 pt-3 md:pt-4">
+              <div className="flex items-center gap-1.5 text-white/75 leading-normal">
                 <span>Built with</span>
                 <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
                 <span>and React</span>
