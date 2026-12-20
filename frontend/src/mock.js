@@ -125,5 +125,5 @@ export const personalInfo = {
   github: "https://github.com/niteshctz25",
   instagram: "https://www.instagram.com/ne_tej_/",
   resumeLink: "https://drive.google.com/file/d/1a3jObke2_j2m5mrm_J4NkSWUsGQ1yXEc/view?usp=drive_link",
-  profileImage: "https://customer-assets.emergentagent.com/job_87d4d770-a649-44cb-94cc-fbcc4a12fb9d/artifacts/pghaj3sw_Profile.jpeg"
+  profileImage: `${process.env.PUBLIC_URL}/profile.jpeg`
 };
