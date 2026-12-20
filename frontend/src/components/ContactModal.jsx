@@ -1,14 +1,28 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Mail, MapPin, Send, Instagram, Linkedin, Loader2, CheckCircle } from 'lucide-react';
+import { X, Mail, MapPin, Send, Instagram, Linkedin, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 
 const ContactModal = ({ isOpen, onClose, personalInfo }) => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState('idle');
+  const [status, setStatus] = useState('idle'); // idle | sending | success | error
   const [errorMsg, setErrorMsg] = useState('');
 
   const handleChange = (e) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleClose = () => {
+    setStatus('idle');
+    setErrorMsg('');
+    onClose();
+  };
+
+  const openMailClient = () => {
+    const subject = encodeURIComponent(`Portfolio Contact from ${formData.name || 'Visitor'}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+    );
+    window.open(`mailto:${personalInfo.email}?subject=${subject}&body=${body}`, '_blank');
   };
 
   const handleSubmit = async (e) => {
@@ -16,36 +30,53 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
     setStatus('sending');
     setErrorMsg('');
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
     try {
-      const response = await fetch('https://formsubmit.co/ajax/niteshsingh15151@gmail.com', {
+      const response = await fetch(`https://formsubmit.co/ajax/${personalInfo.email}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
           message: formData.message,
-          _subject: `Portfolio Contact from ${formData.name}`
+          _subject: `Portfolio Contact from ${formData.name}`,
+          _captcha: 'false',
+          _template: 'table'
         })
       });
 
-      if (!response.ok) throw new Error('Failed');
+      clearTimeout(timeoutId);
+
+      const data = await response.json().catch(() => ({}));
+      const isSuccess =
+        response.ok && (data.success === true || data.success === 'true');
+
+      if (!isSuccess) {
+        const msg =
+          data.message ||
+          'Could not deliver via form service right now. Please send via your email app below.';
+        setStatus('error');
+        setErrorMsg(msg);
+        return;
+      }
 
       setStatus('success');
       setFormData({ name: '', email: '', message: '' });
       setTimeout(() => {
         setStatus('idle');
         onClose();
-      }, 2500);
-    } catch {
-      setErrorMsg('Something went wrong. Opening email client instead...');
-      setTimeout(() => {
-        const subject = encodeURIComponent(`Portfolio Contact from ${formData.name}`);
-        const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`);
-        window.open(`mailto:${personalInfo.email}?subject=${subject}&body=${body}`, '_blank');
-        setStatus('idle');
-        setErrorMsg('');
-        onClose();
-      }, 1500);
+      }, 2800);
+    } catch (err) {
+      clearTimeout(timeoutId);
+      setStatus('error');
+      setErrorMsg(
+        err?.name === 'AbortError'
+          ? 'The form service timed out. Please use the email button below to send directly.'
+          : 'Could not reach the form service. Please use the email button below to send directly.'
+      );
     }
   };
 
@@ -64,7 +95,7 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={onClose}
+            onClick={handleClose}
           />
 
           {/* Modal */}
@@ -77,7 +108,7 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
           >
             {/* Close Button */}
             <button
-              onClick={onClose}
+              onClick={handleClose}
               aria-label="Close contact dialog"
               className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#f8fafc] hover:bg-[#0f172a] text-[#0f172a] hover:text-white flex items-center justify-center transition-colors"
             >
@@ -201,8 +232,21 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
                       />
                     </div>
 
-                    {errorMsg && (
-                      <p className="text-rose-600 text-sm">{errorMsg}</p>
+                    {status === 'error' && errorMsg && (
+                      <div className="rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-sm text-rose-700 space-y-2.5">
+                        <div className="flex items-start gap-2">
+                          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-500" />
+                          <p className="leading-snug">{errorMsg}</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={openMailClient}
+                          className="w-full py-2 rounded-lg bg-white border border-rose-300 text-rose-700 hover:bg-rose-100 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                        >
+                          <Mail className="w-3.5 h-3.5" />
+                          Send via Email App Instead
+                        </button>
+                      </div>
                     )}
 
                     <motion.button
@@ -213,7 +257,10 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
                       whileTap={{ scale: 0.98 }}
                     >
                       {status === 'sending' ? (
-                        <Loader2 className="w-5 h-5 animate-spin" />
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          Sending...
+                        </>
                       ) : (
                         <>
                           <Send className="w-4 h-4" />
