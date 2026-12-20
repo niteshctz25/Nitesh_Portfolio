@@ -31,20 +31,20 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
     setErrorMsg('');
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10000);
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${personalInfo.email}`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         signal: controller.signal,
         body: JSON.stringify({
+          access_key: 'c2005ba6-f8df-4b2a-8d82-5b120cd9bd77',
           name: formData.name,
           email: formData.email,
           message: formData.message,
-          _subject: `Portfolio Contact from ${formData.name}`,
-          _captcha: 'false',
-          _template: 'table'
+          subject: `Portfolio Contact from ${formData.name}`,
+          from_name: 'Nitesh Portfolio'
         })
       });
 
@@ -57,7 +57,7 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
       if (!isSuccess) {
         const msg =
           data.message ||
-          'Could not deliver via form service right now. Please send via your email app below.';
+          'Could not deliver your message right now. Please send via your email app below.';
         setStatus('error');
         setErrorMsg(msg);
         return;
@@ -68,13 +68,13 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
       setTimeout(() => {
         setStatus('idle');
         onClose();
-      }, 2800);
+      }, 2500);
     } catch (err) {
       clearTimeout(timeoutId);
       setStatus('error');
       setErrorMsg(
         err?.name === 'AbortError'
-          ? 'The form service timed out. Please use the email button below to send directly.'
+          ? 'The request timed out. Please use the email button below to send directly.'
           : 'Could not reach the form service. Please use the email button below to send directly.'
       );
     }
