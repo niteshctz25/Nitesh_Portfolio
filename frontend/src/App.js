@@ -104,7 +104,7 @@ function App() {
 
   return (
     <div className="App min-h-screen bg-white text-[#0f172a]">
-      <Router basename="/Nitesh_Portfolio">
+      <Router basename={process.env.PUBLIC_URL || ''}>
         <Routes>
           <Route 
             path="/" 
