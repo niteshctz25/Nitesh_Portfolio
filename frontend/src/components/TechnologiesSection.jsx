@@ -48,30 +48,38 @@ const TechnologiesSection = ({ technologies }) => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {technologies.map((tech, index) => {
-            const Icon = categoryIcons[tech.category] || Code;
-            const colors = categoryColors[tech.category] || categoryColors['Languages'];
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {categories.map((category, index) => {
+            const categoryTechs = technologies.filter(tech => tech.category === category);
+            const Icon = categoryIcons[category] || Code;
+            const colors = categoryColors[category] || categoryColors['Languages'];
 
             return (
               <motion.div
-                key={tech.name}
-                initial={{ opacity: 0, scale: 0.85 }}
+                key={category}
+                initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: index * 0.04 }}
-                whileHover={{ scale: 1.05, y: -3 }}
-                className={`aspect-square p-4 rounded-xl bg-gray-800 border ${colors.border} hover:bg-gray-800/80 flex flex-col items-center justify-center gap-3 text-center cursor-default transition-all duration-200 hover:shadow-lg`}
+                transition={{ duration: 0.4, delay: index * 0.06 }}
+                whileHover={{ scale: 1.03, y: -4 }}
+                className={`sm:aspect-square p-6 rounded-xl bg-gray-800 border ${colors.border} hover:bg-gray-800/80 flex flex-col items-center justify-center gap-4 text-center transition-all duration-200 hover:shadow-lg`}
               >
                 <div className={`p-3 rounded-lg ${colors.bg} border ${colors.border}`}>
-                  <Icon className={`w-6 h-6 ${colors.text}`} />
+                  <Icon className={`w-7 h-7 ${colors.text}`} />
                 </div>
-                <span className="text-white font-semibold text-sm leading-snug break-words">
-                  {tech.name}
-                </span>
-                <span className={`text-[11px] uppercase tracking-wider ${colors.text}`}>
-                  {tech.category}
-                </span>
+                <h3 className="text-xl font-semibold text-white">
+                  {category}
+                </h3>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {categoryTechs.map((tech) => (
+                    <span
+                      key={tech.name}
+                      className={`px-3 py-1.5 rounded-md ${colors.bg} border ${colors.border} ${colors.text} font-medium text-xs leading-snug`}
+                    >
+                      {tech.name}
+                    </span>
+                  ))}
+                </div>
               </motion.div>
             );
           })}
