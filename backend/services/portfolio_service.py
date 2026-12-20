@@ -70,7 +70,7 @@ class PortfolioService:
             "data": {
                 "name": "Nitesh Singh",
                 "role": "QA-1 Engineer at CData",
-                "experience": "2+ years",
+                "experience": "3+ years",
                 "bio": "QA Engineer focused on driver and connector testing, automation, and AI-driven QA solutions. Experienced in OAuth, JWT, OKTA SSO, REST/SOAP, and building AI-powered test workflows. Currently working on automating QA test cases using LLMs and AI agents to achieve faster productivity and smarter regression coverage.",
                 "email": "niteshsingh15151@gmail.com",
                 "phone": "1224354",
