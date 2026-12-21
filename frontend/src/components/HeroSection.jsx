@@ -157,12 +157,12 @@ const HeroSection = ({ personalInfo }) => {
                 initial={{ opacity: 0, x: -18, y: 8 }}
                 animate={{ opacity: 1, x: 0, y: 0 }}
                 transition={{ delay: 0.55, duration: 0.5 }}
-                className="hidden sm:flex items-center gap-2.5 bg-white border border-[#e2e8f0] rounded-xl px-4 py-2.5 shadow-[0_14px_30px_-10px_rgba(15,23,42,0.14)] absolute -left-8 bottom-8"
+                className="hidden sm:flex items-center gap-2.5 bg-white border border-[#e2e8f0] rounded-xl px-3.5 py-2 xl:px-4 xl:py-2.5 shadow-[0_14px_30px_-10px_rgba(15,23,42,0.14)] absolute -left-2 bottom-4 xl:-left-8 xl:bottom-8"
               >
                 <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                 <div className="text-left leading-tight">
-                  <p className="font-mono-tech text-[11px] font-medium text-[#0f172a]">cdata-qa-mcp</p>
-                  <p className="text-[10px] text-[#64748b]">MCP &amp; QA Hub</p>
+                  <p className="font-mono-tech text-[11px] font-medium text-[#0f172a] whitespace-nowrap">cdata-qa-mcp</p>
+                  <p className="text-[10px] text-[#64748b] whitespace-nowrap">MCP &amp; QA Hub</p>
                 </div>
               </motion.div>
 
@@ -171,14 +171,14 @@ const HeroSection = ({ personalInfo }) => {
                 initial={{ opacity: 0, x: 18, y: -8 }}
                 animate={{ opacity: 1, x: 0, y: 0 }}
                 transition={{ delay: 0.65, duration: 0.5 }}
-                className="hidden sm:flex items-center gap-2.5 bg-white border border-[#e2e8f0] rounded-xl px-4 py-2.5 shadow-[0_14px_30px_-10px_rgba(15,23,42,0.14)] absolute -right-6 top-8"
+                className="hidden sm:flex items-center gap-2.5 bg-white border border-[#e2e8f0] rounded-xl px-3.5 py-2 xl:px-4 xl:py-2.5 shadow-[0_14px_30px_-10px_rgba(15,23,42,0.14)] absolute -right-2 top-4 xl:-right-6 xl:top-8"
               >
                 <div className="w-7 h-7 rounded-lg bg-[#eff6ff] flex items-center justify-center shrink-0">
                   <Cpu className="w-4 h-4 text-[#2563eb]" />
                 </div>
                 <div className="text-left leading-tight">
-                  <p className="font-mono-tech text-[11px] font-medium text-[#0f172a]">StockAgent</p>
-                  <p className="text-[10px] text-[#64748b]">Python · Gemini AI</p>
+                  <p className="font-mono-tech text-[11px] font-medium text-[#0f172a] whitespace-nowrap">StockAgent</p>
+                  <p className="text-[10px] text-[#64748b] whitespace-nowrap">Python · Gemini AI</p>
                 </div>
               </motion.div>
             </div>

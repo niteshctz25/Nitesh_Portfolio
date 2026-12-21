@@ -93,12 +93,12 @@ const Navbar = () => {
               </span>
             </motion.button>
 
-            <div className="hidden md:flex items-center gap-7">
+            <div className="hidden md:flex items-center md:gap-4 lg:gap-7">
               {navItems.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className="group relative text-sm font-medium text-[#334155] hover:text-[#2563eb] transition-colors py-1"
+                  className="group relative text-[13px] lg:text-sm font-medium text-[#334155] hover:text-[#2563eb] transition-colors py-1 whitespace-nowrap"
                 >
                   {item.name}
                   <span className="absolute left-1/2 -bottom-1 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#2563eb] scale-0 group-hover:scale-100 transition-transform duration-200" />
@@ -106,7 +106,7 @@ const Navbar = () => {
               ))}
               <motion.button
                 onClick={() => setIsContactOpen(true)}
-                className="px-5 py-2.5 rounded-full bg-[#0f172a] text-white hover:bg-[#2563eb] transition-colors duration-250 text-sm font-medium"
+                className="px-4 lg:px-5 py-2 lg:py-2.5 rounded-full bg-[#0f172a] text-white hover:bg-[#2563eb] transition-colors duration-250 text-[13px] lg:text-sm font-medium whitespace-nowrap shrink-0"
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
               >
