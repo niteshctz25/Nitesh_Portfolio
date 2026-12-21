@@ -87,18 +87,18 @@ const TechnologiesSection = ({ technologies }) => {
           background: theme.gradient,
           borderColor: theme.border
         }}
-        className="h-full p-5 rounded-2xl border flex flex-col justify-between gap-4 shadow-[0_3px_12px_-6px_rgba(15,23,42,0.08)] hover:shadow-[0_14px_28px_-12px_rgba(15,23,42,0.16)] transition-all duration-250"
+        className="h-full p-4 xl:p-5 rounded-2xl border flex flex-col justify-between gap-3.5 xl:gap-4 shadow-[0_3px_12px_-6px_rgba(15,23,42,0.08)] hover:shadow-[0_14px_28px_-12px_rgba(15,23,42,0.16)] transition-all duration-250"
       >
         {/* Header row: icon badge + title + count */}
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
             <div
-              className="w-10 h-10 rounded-xl bg-white flex items-center justify-center shrink-0"
+              className="w-9 h-9 xl:w-10 xl:h-10 rounded-xl bg-white flex items-center justify-center shrink-0"
               style={{ boxShadow: theme.iconShadow }}
             >
-              <Icon className="w-5 h-5" style={{ color: theme.text }} />
+              <Icon className="w-4 h-4 xl:w-5 xl:h-5" style={{ color: theme.text }} />
             </div>
-            <h3 className="text-[15px] font-bold text-[#0f172a] tracking-tight truncate">
+            <h3 className="text-sm xl:text-[15px] font-bold text-[#0f172a] tracking-tight leading-tight">
               {category}
             </h3>
           </div>
