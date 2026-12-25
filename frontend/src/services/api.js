@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL
+  ? process.env.REACT_APP_BACKEND_URL.replace(/\/+$/, '')
+  : null;
 const API_BASE = BACKEND_URL ? `${BACKEND_URL}/api` : null;
 
 // Create axios instance only if backend URL is available

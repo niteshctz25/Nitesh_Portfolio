@@ -11,10 +11,18 @@ const CertificateCategory = () => {
   const [categoryData, setCategoryData] = useState(null);
 
   useEffect(() => {
-    if (certificatesData[category]) {
+    if (category && Object.prototype.hasOwnProperty.call(certificatesData, category)) {
       setCategoryData(certificatesData[category]);
+    } else {
+      setCategoryData(null);
     }
   }, [category]);
+
+  const openExternalUrl = (url) => {
+    if (typeof url === 'string' && url.startsWith('https://')) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  };
 
   if (!categoryData) {
     return (
@@ -57,7 +65,7 @@ const CertificateCategory = () => {
           </p>
 
           <button
-            onClick={() => window.open(categoryData.folderUrl, '_blank')}
+            onClick={() => openExternalUrl(categoryData.folderUrl)}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-sm font-medium transition-colors shadow-[0_10px_24px_-8px_rgba(37,99,235,0.45)]"
           >
             <FolderOpen className="w-4 h-4" />

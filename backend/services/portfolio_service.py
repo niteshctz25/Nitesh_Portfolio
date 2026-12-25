@@ -14,7 +14,7 @@ class PortfolioService:
         Fetch all portfolio data from MongoDB
         """
         try:
-            cursor = self.collection.find({})
+            cursor = self.collection.find({}, {"_id": 0})
             documents = await cursor.to_list(length=100)
             
             result = {
