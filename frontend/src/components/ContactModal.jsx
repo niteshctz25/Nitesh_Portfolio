@@ -22,7 +22,7 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
     const body = encodeURIComponent(
       `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
     );
-    window.open(`mailto:${personalInfo.email}?subject=${subject}&body=${body}`, '_blank');
+    window.open(`mailto:${personalInfo.email}?subject=${subject}&body=${body}`, '_blank', 'noopener,noreferrer');
   };
 
   const handleSubmit = async (e) => {
@@ -197,6 +197,7 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
                         value={formData.name}
                         onChange={handleChange}
                         placeholder="Your full name"
+                        maxLength={100}
                         required
                         className="w-full px-4 py-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] text-[#0f172a] placeholder-[#8c9099] focus:bg-white focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/15 outline-none transition-all text-sm"
                       />
@@ -212,6 +213,7 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="your@email.com"
+                        maxLength={254}
                         required
                         className="w-full px-4 py-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] text-[#0f172a] placeholder-[#8c9099] focus:bg-white focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/15 outline-none transition-all text-sm"
                       />
@@ -226,6 +228,7 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
                         value={formData.message}
                         onChange={handleChange}
                         placeholder="Share your thoughts, ideas, or just say hello..."
+                        maxLength={2000}
                         required
                         rows={4}
                         className="w-full px-4 py-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] text-[#0f172a] placeholder-[#8c9099] focus:bg-white focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/15 outline-none transition-all text-sm resize-none"

@@ -21,7 +21,11 @@ const CertificateCard = ({ cert, index }) => {
         <p className="text-xs text-[#475569]/80 tabular-nums">{cert.date}</p>
       </div>
       <button
-        onClick={() => window.open(cert.url, '_blank')}
+        onClick={() => {
+          if (typeof cert.url === 'string' && cert.url.startsWith('https://')) {
+            window.open(cert.url, '_blank', 'noopener,noreferrer');
+          }
+        }}
         className="w-full py-2.5 rounded-full border border-[#0f172a]/20 text-[#0f172a] hover:bg-[#2563eb] hover:text-white hover:border-[#2563eb] text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
       >
         <ExternalLink className="w-3.5 h-3.5" />
