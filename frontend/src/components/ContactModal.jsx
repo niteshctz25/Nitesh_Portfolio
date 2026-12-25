@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Mail, MapPin, Send, Instagram, Linkedin, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 
 const ContactModal = ({ isOpen, onClose, personalInfo }) => {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', message: '', botcheck: '' });
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -27,6 +27,9 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (formData.botcheck) {
+      return;
+    }
     setStatus('sending');
     setErrorMsg('');
 
@@ -44,7 +47,8 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
           email: formData.email,
           message: formData.message,
           subject: `Portfolio Contact from ${formData.name}`,
-          from_name: 'Nitesh Portfolio'
+          from_name: 'Nitesh Portfolio',
+          botcheck: ''
         })
       });
 
@@ -64,7 +68,7 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
       }
 
       setStatus('success');
-      setFormData({ name: '', email: '', message: '' });
+      setFormData({ name: '', email: '', message: '', botcheck: '' });
       setTimeout(() => {
         setStatus('idle');
         onClose();
@@ -187,6 +191,16 @@ const ContactModal = ({ isOpen, onClose, personalInfo }) => {
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5">
+                    <input
+                      type="checkbox"
+                      name="botcheck"
+                      checked={Boolean(formData.botcheck)}
+                      onChange={(e) => setFormData(prev => ({ ...prev, botcheck: e.target.checked ? '1' : '' }))}
+                      className="hidden"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                    />
                     <div>
                       <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569] mb-2">
                         Name
